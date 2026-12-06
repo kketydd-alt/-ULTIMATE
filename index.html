@@ -4,136 +4,216 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>КОСМОС ULTIMATE</title>
+<title>КОСМОС ULTIMATE 2.0</title>
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- color:white;
- background:radial-gradient(ellipse at top,#18275a,#080b20 55%,#02030b);
- min-height:100vh;
+ margin:0;background:#030611;color:white;
+ font-family:Arial,sans-serif;overflow-x:hidden;
 }
-header{text-align:center;padding:55px 15px 35px}
+#stars{
+ position:fixed;inset:0;pointer-events:none;
+ background-image:
+ radial-gradient(2px 2px at 20px 30px,#fff,transparent),
+ radial-gradient(1px 1px at 100px 90px,#fff,transparent),
+ radial-gradient(2px 2px at 180px 160px,#9acbff,transparent),
+ radial-gradient(1px 1px at 250px 40px,#fff,transparent);
+ background-size:280px 200px;
+ animation:stars 30s linear infinite;
+ z-index:-1;
+}
+@keyframes stars{to{transform:translateY(200px)}}
+header{text-align:center;padding:55px 15px 25px}
 h1{
- font-size:clamp(38px,9vw,65px);
+ font-size:clamp(38px,9vw,70px);
  margin:0;
- background:linear-gradient(90deg,#69d9ff,#bd91ff,#fff);
- -webkit-background-clip:text;
- color:transparent;
+ background:linear-gradient(90deg,#49dfff,#a78bfa,#fff);
+ color:transparent;background-clip:text;
 }
-header p{color:#bdc9ee;font-size:17px}
-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px}
+header p{color:#b7c9ed;font-size:17px}
+nav{
+ display:flex;justify-content:center;gap:10px;
+ flex-wrap:wrap;padding:15px;
+ position:sticky;top:0;background:#080d20dd;
+ backdrop-filter:blur(12px);z-index:10;
+}
 nav a{
- color:white;text-decoration:none;padding:12px 17px;
- border:1px solid #5265a0;border-radius:25px;
+ color:white;text-decoration:none;padding:11px 15px;
+ border:1px solid #5266a0;border-radius:25px;
 }
-nav a:hover{background:#394b91}
-main{max-width:1100px;margin:auto;padding:20px}
-h2{color:#91d9ff;margin-top:35px}
-.intro{
- background:#182447aa;border:1px solid #5169a3;
- padding:25px;border-radius:20px;text-align:center;
+nav a:hover{background:#344e9b}
+main{max-width:1100px;margin:auto;padding:15px}
+h2{color:#8cdbff;margin-top:45px}
+.hero{
+ text-align:center;padding:35px 15px;
+ border:1px solid #435c9c;border-radius:25px;
+ background:linear-gradient(135deg,#14234b,#17102e);
 }
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.hero button,.card button{
+ border:0;border-radius:25px;padding:13px 22px;
+ background:linear-gradient(90deg,#347de9,#915cf2);
+ color:white;font-size:15px;cursor:pointer;
+}
+.solar{
+ display:flex;justify-content:center;align-items:center;
+ flex-wrap:wrap;gap:25px;padding:25px 0;
+}
+.sun{
+ width:95px;height:95px;border-radius:50%;
+ background:radial-gradient(circle,#fff5a5,#ffae24,#e45b16);
+ box-shadow:0 0 35px #ffad32,0 0 80px #ff6c2466;
+}
+.orbit{
+ width:85px;height:85px;border-radius:50%;
+ border:1px dashed #53699d;
+ display:grid;place-items:center;
+ animation:spin 7s linear infinite;
+}
+.orbit span{font-size:42px;animation:reverse 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes reverse{to{transform:rotate(-360deg)}}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:17px;
+}
 .card{
- background:linear-gradient(145deg,#192c53,#10142d);
- border:1px solid #435a91;border-radius:18px;
- padding:22px;text-align:center;cursor:pointer;
- transition:.3s;min-height:190px;
+ background:linear-gradient(145deg,#192b50,#0c1025);
+ border:1px solid #344e83;border-radius:20px;
+ padding:22px;text-align:center;
+ transition:.3s;cursor:pointer;
 }
-.card:hover{transform:translateY(-7px);border-color:#8ce5ff;box-shadow:0 10px 30px #4b80ff44}
-.planet{font-size:65px;animation:float 4s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-12px) rotate(8deg)}}
-.card h3{color:#a8dfff}
-.card p{color:#c4cee8;line-height:1.5}
-button{
- background:#526fd2;color:white;border:0;padding:12px 20px;
- border-radius:20px;font-size:15px;cursor:pointer;margin-top:10px
+.card:hover{
+ transform:translateY(-7px);
+ border-color:#83dcff;
+ box-shadow:0 0 25px #468cff44;
 }
-button:hover{background:#7696ff}
+.emoji{font-size:58px;margin:5px}
+.card h3{color:#9edcff}
+.card p{color:#bdc9e2;line-height:1.5}
 #details{
- display:none;background:#17264b;border:1px solid #7c9eff;
- border-radius:20px;padding:25px;margin-top:25px;line-height:1.7
+ display:none;margin-top:25px;padding:25px;
+ background:#17264a;border:1px solid #82aaff;
+ border-radius:20px;line-height:1.7;
 }
-footer{text-align:center;padding:40px;color:#8898c6}
-.star{position:fixed;width:2px;height:2px;background:white;border-radius:50%;animation:twinkle 3s infinite alternate;pointer-events:none}
-@keyframes twinkle{to{opacity:.15;transform:scale(1.8)}}
+#details button{
+ background:#536fd3;color:white;border:0;
+ padding:12px 20px;border-radius:20px;
+}
+.fact{
+ padding:25px;margin-top:35px;border-radius:20px;
+ background:#151d3d;border:1px solid #40558d;
+ text-align:center;
+}
+footer{text-align:center;color:#8292b9;padding:45px 10px}
 </style>
 </head>
 <body>
+<div id="stars"></div>
+
 <header>
 <h1>КОСМОС ULTIMATE</h1>
-<p>Исследуй бесконечность. Открывай неизвестное.</p>
+<p>Твоя вселенная начинается здесь 🌌</p>
 </header>
 
 <nav>
+<a href="#solar">Система</a>
 <a href="#planets">Планеты</a>
-<a href="#space">Глубокий космос</a>
-<a href="#discoveries">Открытия</a>
+<a href="#galaxy">Галактики</a>
+<a href="#mystery">Тайны</a>
 </nav>
 
 <main>
-<section class="intro">
-<h2>Добро пожаловать во Вселенную!</h2>
-<p>Здесь ты можешь исследовать планеты, узнавать тайны галактик и открывать удивительные факты о космосе.</p>
+<section class="hero">
+<h2>Добро пожаловать в бесконечность!</h2>
+<p>Исследуй миры, открывай тайны и путешествуй по Вселенной.</p>
+<button onclick="document.getElementById('solar').scrollIntoView({behavior:'smooth'})">
+Начать путешествие 🚀
+</button>
 </section>
 
-<h2 id="planets">🪐 Планеты Солнечной системы</h2>
+<h2 id="solar">☀️ Солнечная система</h2>
+<p>Наша звезда и восемь удивительных планет.</p>
+<div class="solar">
+<div class="sun" title="Солнце"></div>
+<div class="orbit"><span>☿️</span></div>
+<div class="orbit"><span>♀️</span></div>
+<div class="orbit"><span>🌍</span></div>
+<div class="orbit"><span>🔴</span></div>
+<div class="orbit"><span>🟠</span></div>
+<div class="orbit"><span>🪐</span></div>
+<div class="orbit"><span>🔵</span></div>
+<div class="orbit"><span>🌊</span></div>
+</div>
+
+<h2 id="planets">🪐 Исследование планет</h2>
 <div class="grid" id="planetGrid"></div>
 
-<h2 id="space">🌌 Глубокий космос</h2>
-<div class="grid" id="spaceGrid"></div>
+<h2 id="galaxy">🌌 Мир галактик</h2>
+<div class="grid" id="galaxyGrid"></div>
 
-<h2 id="discoveries">🔭 Тайны и открытия</h2>
-<div class="grid" id="discoveryGrid"></div>
+<h2 id="mystery">👁️ Тайны Вселенной</h2>
+<div class="grid" id="mysteryGrid"></div>
 
 <div id="details">
 <h2 id="detailTitle"></h2>
 <p id="detailText"></p>
 <button onclick="closeDetails()">Закрыть</button>
 </div>
+
+<div class="fact">
+<h2>💡 Космический факт</h2>
+<p id="randomFact"></p>
+<button onclick="newFact()">Другой факт</button>
+</div>
 </main>
 
-<footer>КОСМОС ULTIMATE © 2026 · Исследуй Вселенную 🚀</footer>
+<footer>
+КОСМОС ULTIMATE 2.0<br>
+Исследуй. Изучай. Открывай. 🚀
+</footer>
 
 <script>
 const planets=[
-["☿️","Меркурий","Ближайшая к Солнцу планета. Здесь почти нет атмосферы, а поверхность покрыта кратерами.","Меркурий совершает оборот вокруг Солнца всего за 88 земных дней."],
-["♀️","Венера","Планета с очень плотной атмосферой и невероятно высокой температурой поверхности.","Венера вращается вокруг своей оси в противоположную сторону относительно большинства планет."],
-["🌍","Земля","Наш дом. Единственная известная планета, на которой существует жизнь.","Около 71% поверхности Земли покрыто водой."],
-["🔴","Марс","Красная планета с огромными вулканами, долинами и следами древней воды.","На Марсе находится Олимп — один из крупнейших известных вулканов Солнечной системы."],
-["🟠","Юпитер","Самая большая планета Солнечной системы. Это газовый гигант.","Большое Красное Пятно — гигантская буря, наблюдаемая уже много лет."],
-["🪐","Сатурн","Газовый гигант, знаменитый своими красивыми кольцами.","Его кольца состоят преимущественно из частиц льда и камня."],
-["🔵","Уран","Ледяной гигант с необычным наклоном оси вращения.","Уран вращается почти лёжа на боку."],
-["🌊","Нептун","Далёкий ледяной гигант с очень сильными ветрами.","Нептун был открыт в 1846 году."]
+["☿️","Меркурий","Самая близкая к Солнцу планета.","Год на Меркурии длится 88 земных дней. Его поверхность покрыта множеством кратеров."],
+["♀️","Венера","Самая горячая планета Солнечной системы.","Плотная атмосфера Венеры удерживает тепло. Температура поверхности достигает примерно 465°C."],
+["🌍","Земля","Наш удивительный космический дом.","Земля имеет жидкую воду на поверхности и известна как единственная планета с жизнью."],
+["🔴","Марс","Красная планета.","На Марсе находится гора Олимп — огромный вулкан высотой около 22 километров."],
+["🟠","Юпитер","Крупнейшая планета системы.","Юпитер настолько большой, что внутри него могли бы поместиться более тысячи Земель."],
+["🪐","Сатурн","Планета с великолепными кольцами.","Кольца Сатурна состоят из множества частиц льда и камня."],
+["🔵","Уран","Ледяной гигант.","Ось вращения Урана сильно наклонена, поэтому кажется, что он вращается на боку."],
+["🌊","Нептун","Очень далёкий ледяной гигант.","На Нептуне наблюдаются одни из самых быстрых ветров в Солнечной системе."]
 ];
 
-const space=[
-["🕳️","Чёрные дыры","Области пространства, гравитация которых настолько сильна, что даже свет не может покинуть их.","Учёные изучают чёрные дыры по воздействию на окружающее вещество."],
-["🌌","Млечный Путь","Галактика, в которой находится наша Солнечная система.","В ней находятся сотни миллиардов звёзд."],
-["✨","Туманности","Огромные облака газа и пыли, в которых могут рождаться новые звёзды.","Некоторые туманности светятся благодаря излучению близких звёзд."],
-["🌠","Сверхновые","Мощные вспышки, происходящие на заключительных этапах жизни некоторых звёзд.","Такие события помогают распространять тяжёлые химические элементы."]
+const galaxies=[
+["🌌","Млечный Путь","Наша родная галактика.","Солнечная система находится в одном из спиральных рукавов Млечного Пути."],
+["🌀","Галактика Андромеды","Ближайшая крупная спиральная галактика.","Она находится примерно в 2,5 миллиона световых лет от нас."],
+["✨","Туманность Ориона","Область рождения звёзд.","В ней формируются новые звёзды и планетные системы."],
+["🌠","Магеллановы Облака","Галактики-спутники Млечного Пути.","Их можно наблюдать невооружённым глазом из южного полушария."]
 ];
 
-const discoveries=[
-["🔭","Телескоп Джеймса Уэбба","Космическая обсерватория, которая исследует раннюю Вселенную, звёзды и далёкие планеты.","Она наблюдает космос преимущественно в инфракрасном диапазоне."],
-["🛰️","Международная космическая станция","Орбитальная лаборатория, где учёные проводят научные эксперименты.","Она обращается вокруг Земли примерно за 90 минут."],
-["🪐","Экзопланеты","Планеты, которые находятся за пределами нашей Солнечной системы.","Учёные обнаружили тысячи таких планет."],
-["🌌","Большой взрыв","Научная модель, описывающая раннее расширение Вселенной.","Возраст Вселенной оценивается примерно в 13,8 миллиарда лет."]
+const mysteries=[
+["🕳️","Чёрные дыры","Объекты с невероятно сильной гравитацией.","Даже свет не может выбраться из-за границы чёрной дыры, называемой горизонтом событий."],
+["💫","Нейтронные звёзды","Чрезвычайно плотные остатки звёзд.","Чайная ложка вещества такой звезды имела бы колоссальную массу."],
+["🪐","Экзопланеты","Миры за пределами нашей системы.","Учёные обнаружили уже тысячи планет, вращающихся вокруг других звёзд."],
+["🌑","Тёмная материя","Загадочная составляющая Вселенной.","Её нельзя увидеть напрямую, но учёные изучают её гравитационное влияние."]
 ];
 
-function createCards(items,target){
- const grid=document.getElementById(target);
+function createCards(items,id){
+ const grid=document.getElementById(id);
  items.forEach(item=>{
   const card=document.createElement("div");
   card.className="card";
-  card.innerHTML=`<div class="planet">${item[0]}</div><h3>${item[1]}</h3><p>${item[2]}</p><button>Подробнее</button>`;
+  card.innerHTML=`
+  <div class="emoji">${item[0]}</div>
+  <h3>${item[1]}</h3>
+  <p>${item[2]}</p>
+  <button>Исследовать</button>`;
   card.onclick=()=>showDetails(item);
   grid.appendChild(card);
  });
 }
-
 function showDetails(item){
  document.getElementById("detailTitle").textContent=item[0]+" "+item[1];
  document.getElementById("detailText").textContent=item[2]+" "+item[3];
@@ -143,19 +223,22 @@ function showDetails(item){
 function closeDetails(){
  document.getElementById("details").style.display="none";
 }
-
-createCards(planets,"planetGrid");
-createCards(space,"spaceGrid");
-createCards(discoveries,"discoveryGrid");
-
-for(let i=0;i<100;i++){
- const star=document.createElement("div");
- star.className="star";
- star.style.left=Math.random()*100+"%";
- star.style.top=Math.random()*100+"%";
- star.style.animationDelay=Math.random()*3+"s";
- document.body.appendChild(star);
+const facts=[
+"Свет от Солнца достигает Земли примерно за 8 минут 20 секунд.",
+"Юпитер имеет десятки известных спутников.",
+"В космосе существуют планеты, не вращающиеся вокруг звёзд.",
+"На Венере сутки длиннее её года.",
+"Наблюдаемая Вселенная содержит огромное количество галактик.",
+"Сатурн имеет очень низкую среднюю плотность."
+];
+function newFact(){
+ document.getElementById("randomFact").textContent=
+ facts[Math.floor(Math.random()*facts.length)];
 }
+createCards(planets,"planetGrid");
+createCards(galaxies,"galaxyGrid");
+createCards(mysteries,"mysteryGrid");
+newFact();
 </script>
 </body>
 </html>
