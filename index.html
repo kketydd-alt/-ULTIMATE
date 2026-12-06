@@ -3,391 +3,830 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>КОСМОС ULTIMATE 3.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КОСМОС ULTIMATE 4.0</title>
 <style>
-:root{
- --bg:#050817;--panel:#111b38;--text:#fff;
- --muted:#b5c5e5;--accent:#72d9ff;
- --border:#354b7b;
+:root {
+  --bg:#050612;
+  --panel:#101329;
+  --panel2:#171b38;
+  --text:#f5f4ff;
+  --muted:#a6a9ca;
+  --accent:#8d6bff;
+  --accent2:#32c9ff;
+  --border:#38345f;
 }
-body.light{
- --bg:#eaf1ff;--panel:#fff;--text:#14213d;
- --muted:#52627e;--accent:#236bc5;--border:#bdcce5;
+body.light {
+  --bg:#e9edff;
+  --panel:#ffffff;
+  --panel2:#f1f2ff;
+  --text:#17152c;
+  --muted:#5e6280;
+  --accent:#6342dc;
+  --accent2:#008ebc;
+  --border:#c9c8e8;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;transition:.3s;
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  overflow-x:hidden;
+  transition:.3s;
 }
-#stars{
- position:fixed;inset:0;pointer-events:none;z-index:-1;
- background-image:
- radial-gradient(2px 2px at 20px 30px,#fff,transparent),
- radial-gradient(1px 1px at 100px 90px,#fff,transparent),
- radial-gradient(2px 2px at 180px 160px,#9acbff,transparent);
- background-size:250px 200px;
- animation:stars 30s linear infinite;
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background-image:
+    radial-gradient(white 1px,transparent 1px),
+    radial-gradient(#8172ff 1px,transparent 1px);
+  background-size:90px 90px,150px 150px;
+  background-position:0 0,40px 60px;
+  opacity:.22;
 }
-@keyframes stars{to{transform:translateY(200px)}}
-header{text-align:center;padding:40px 15px 25px}
-h1{
- font-size:clamp(34px,8vw,65px);margin:0;
- background:linear-gradient(90deg,#4ddcff,#ae8cff,#fff);
- background-clip:text;color:transparent;
+header {
+  padding:55px 15px 35px;
+  text-align:center;
+  background:radial-gradient(ellipse at center,#29205d 0%,#10102b 45%,transparent 75%);
 }
-header p{color:var(--muted)}
-nav{
- display:flex;justify-content:center;gap:9px;
- flex-wrap:wrap;padding:12px;
- position:sticky;top:0;z-index:20;
- background:var(--bg);
- border-bottom:1px solid var(--border);
+header h1 {
+  font-size:clamp(30px,7vw,58px);
+  margin:0;
+  letter-spacing:3px;
+  background:linear-gradient(90deg,#48d9ff,#a88aff,#f58aff);
+  -webkit-background-clip:text;
+  color:transparent;
 }
-nav a, .topbtn{
- text-decoration:none;color:var(--text);
- padding:11px 14px;border:1px solid var(--border);
- border-radius:20px;font-size:14px;
+header p {color:var(--muted)}
+nav {
+  display:flex;
+  gap:9px;
+  justify-content:center;
+  flex-wrap:wrap;
+  padding:12px;
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
 }
-nav a:hover,.topbtn:hover{background:#4265a5;color:white}
-main{max-width:1100px;margin:auto;padding:15px}
-.hero{
- text-align:center;padding:35px 18px;
- border-radius:24px;
- background:linear-gradient(135deg,#132b59,#291443);
- border:1px solid #5269a5;
+button {
+  cursor:pointer;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 14px;
+  color:var(--text);
+  background:var(--panel2);
+  transition:.2s;
 }
-.hero h2{color:white}
-.hero p{color:#d4ddf6;line-height:1.7}
-h2{color:var(--accent);margin-top:35px}
-button{
- cursor:pointer;border:0;border-radius:22px;
- padding:12px 18px;background:#496bd0;
- color:white;font-size:14px;
+button:hover {
+  transform:translateY(-2px);
+  border-color:var(--accent);
+  box-shadow:0 0 14px #805bff55;
 }
-button:hover{filter:brightness(1.2)}
-.tools{
- display:flex;gap:10px;flex-wrap:wrap;
- margin:20px 0;
+nav button {font-size:13px}
+.container {max-width:1100px;margin:auto;padding:15px}
+section {padding:35px 0;scroll-margin-top:85px}
+.section-title {
+  text-align:center;
+  font-size:28px;
+  color:var(--accent);
+  margin-bottom:10px;
 }
-input{
- flex:1;min-width:190px;padding:14px;
- border-radius:14px;border:1px solid var(--border);
- background:var(--panel);color:var(--text);
- font-size:16px;outline:none;
+.subtitle {
+  text-align:center;
+  color:var(--muted);
+  margin-bottom:25px;
 }
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:15px;
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
 }
-.card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:19px;padding:20px;text-align:center;
- transition:.25s;position:relative;
+.card {
+  background:linear-gradient(145deg,var(--panel),var(--panel2));
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:20px;
+  transition:.25s;
+  overflow:hidden;
 }
-.card:hover{
- transform:translateY(-5px);
- border-color:var(--accent);
- box-shadow:0 8px 25px #4488ff33;
+.card:hover {
+  transform:translateY(-5px);
+  border-color:var(--accent);
+  box-shadow:0 8px 28px #7653ff33;
 }
-.emoji{font-size:55px}
-.card h3{color:var(--accent)}
-.card p{color:var(--muted);line-height:1.5}
-.favorite{
- position:absolute;right:12px;top:10px;
- background:transparent;color:#ffd45c;
- font-size:23px;padding:4px;
+.card h3 {color:var(--accent2)}
+.card p {color:var(--muted);line-height:1.6}
+.big-icon {font-size:42px}
+.primary {
+  background:linear-gradient(100deg,#7048ed,#258edc);
+  color:white;
+  border:0;
 }
-.card .open{margin-top:8px}
-#details{
- display:none;background:var(--panel);
- border:1px solid var(--accent);
- padding:25px;border-radius:20px;
- margin-top:25px;line-height:1.7;
+input {
+  width:100%;
+  padding:13px;
+  border-radius:12px;
+  background:var(--panel);
+  color:var(--text);
+  border:1px solid var(--border);
+  margin:8px 0;
 }
-#details h2{margin-top:0}
-#solar{
- background:var(--panel);padding:20px;
- border:1px solid var(--border);border-radius:20px;
- text-align:center;overflow:hidden;
+footer {
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
+  border-top:1px solid var(--border);
 }
-.solar{
- display:flex;justify-content:center;align-items:center;
- flex-wrap:wrap;gap:18px;padding:20px 0;
+.hidden {display:none!important}
+
+/* HERO */
+.hero {
+  text-align:center;
+  padding:35px 15px;
 }
-.sun{
- width:75px;height:75px;border-radius:50%;
- background:radial-gradient(circle,#fff6a4,#ffad24,#e45b16);
- box-shadow:0 0 35px #ffad32;
+.hero-orbit {
+  width:210px;
+  height:210px;
+  border:1px solid #826cff88;
+  border-radius:50%;
+  margin:20px auto;
+  display:grid;
+  place-items:center;
+  position:relative;
+  animation:orbit 18s linear infinite;
+  box-shadow:0 0 40px #7650ff33;
 }
-.orbit{
- width:65px;height:65px;border:1px dashed #7184bb;
- border-radius:50%;display:grid;place-items:center;
- animation:spin 7s linear infinite;
+.hero-sun {
+  width:75px;
+  height:75px;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff9a0,#ff9b2e,#ff431c);
+  box-shadow:0 0 40px #ff9c35;
 }
-.orbit span{font-size:35px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.quiz{
- background:var(--panel);border:1px solid var(--border);
- padding:23px;border-radius:20px;
+.hero-planet {
+  position:absolute;
+  width:23px;
+  height:23px;
+  border-radius:50%;
+  background:#45baff;
+  top:-11px;
+  box-shadow:0 0 18px #45baff;
 }
-.answer{
- display:block;width:100%;margin:9px 0;
- text-align:left;border:1px solid var(--border);
- background:transparent;color:var(--text);
+@keyframes orbit {to{transform:rotate(360deg)}}
+
+/* SOLAR SYSTEM */
+.solar {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:30px 5px;
 }
-#result{font-weight:bold;color:var(--accent);margin-top:15px}
-.fact{
- background:var(--panel);border:1px solid var(--border);
- border-radius:20px;text-align:center;padding:22px;
+.solar-object {
+  text-align:center;
+  cursor:pointer;
+  padding:8px;
 }
-footer{text-align:center;color:var(--muted);padding:35px 10px}
-#up{
- position:fixed;bottom:20px;right:18px;
- display:none;border-radius:50%;width:48px;height:48px;
- font-size:20px;z-index:30;
+.solar-object span {
+  display:block;
+  border-radius:50%;
+  margin:auto auto 9px;
+  transition:.3s;
 }
-@media(max-width:500px){
- nav a{padding:9px;font-size:12px}
- main{padding:12px}
- .grid{grid-template-columns:1fr 1fr;gap:9px}
- .card{padding:12px 8px}
- .emoji{font-size:43px}
- .card p{font-size:13px}
- .card h3{font-size:15px}
+.solar-object:hover span {transform:scale(1.25)}
+.sun-mini {
+  width:65px;height:65px;
+  background:radial-gradient(circle,#fff8a2,#ffae29,#ff4c12);
+  box-shadow:0 0 30px #ff9b2b;
+}
+.p-mercury {width:12px;height:12px;background:#aaa}
+.p-venus {width:20px;height:20px;background:#d9a86e}
+.p-earth {width:23px;height:23px;background:#259fe4}
+.p-mars {width:18px;height:18px;background:#d65c37}
+.p-jupiter {width:43px;height:43px;background:linear-gradient(#d5a477 30%,#9b684d 40%,#e0b68b 65%)}
+.p-saturn {width:37px;height:37px;background:#d5bd83;position:relative}
+.p-saturn:after {
+  content:"";
+  position:absolute;
+  width:58px;height:17px;
+  border:4px solid #d5bd83;
+  border-radius:50%;
+  left:-14px;top:8px;
+  transform:rotate(-20deg);
+}
+.p-uranus {width:29px;height:29px;background:#82d9df}
+.p-neptune {width:28px;height:28px;background:#345fdf}
+
+/* 3D GALAXY */
+.galaxy-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.space-card {
+  text-align:center;
+  background:linear-gradient(145deg,#10142e,#090817);
+  border:1px solid #5141a0;
+  border-radius:20px;
+  padding:18px 10px;
+  overflow:hidden;
+  box-shadow:0 0 20px #38247755;
+}
+.space-card h3 {color:#c9b8ff}
+.space-stage {
+  height:190px;
+  display:grid;
+  place-items:center;
+  perspective:600px;
+  overflow:hidden;
+}
+.sphere {
+  width:125px;height:125px;
+  border-radius:50%;
+  position:relative;
+  transform-style:preserve-3d;
+  animation:spinPlanet 12s linear infinite;
+  box-shadow:inset -22px -12px 30px #000b,0 0 25px #488aff66;
+}
+.earth {
+  background:
+    radial-gradient(ellipse at 30% 35%,#75d8ff 0 8%,transparent 9%),
+    radial-gradient(ellipse at 65% 60%,#39a95c 0 17%,transparent 18%),
+    radial-gradient(ellipse at 35% 70%,#25864a 0 14%,transparent 15%),
+    linear-gradient(110deg,#123c91,#29a9e9,#10235d);
+}
+.moon {
+  background:
+    radial-gradient(circle at 30% 35%,#777 0 5%,transparent 6%),
+    radial-gradient(circle at 70% 65%,#777 0 8%,transparent 9%),
+    radial-gradient(circle at 60% 25%,#aaa 0 4%,transparent 5%),
+    linear-gradient(120deg,#ddd,#777,#333);
+}
+.mars {
+  background:
+    radial-gradient(circle at 30% 40%,#e98d55 0 7%,transparent 8%),
+    radial-gradient(circle at 65% 65%,#752d19 0 9%,transparent 10%),
+    linear-gradient(120deg,#ffb078,#b84625,#552015);
+}
+.saturn {
+  background:linear-gradient(120deg,#e8d6a2,#a17b49,#f4d9a0);
+}
+.saturn:after {
+  content:"";
+  position:absolute;
+  width:190px;height:55px;
+  border:13px solid #d6b77c;
+  border-left-color:#92734d;
+  border-right-color:#f0d9a3;
+  border-radius:50%;
+  top:34px;left:-45px;
+  transform:rotateX(68deg) rotateZ(-20deg);
+}
+.sun {
+  background:radial-gradient(circle,#fff8b0 0%,#ffda39 35%,#ff781c 70%,#a92300);
+  box-shadow:0 0 25px #ffb52b,0 0 60px #ff641b;
+  animation:sunPulse 3s ease-in-out infinite alternate;
+}
+.blackhole {
+  width:135px;height:135px;
+  border-radius:50%;
+  position:relative;
+  background:radial-gradient(circle,#000 0 28%,#16082d 31%,#7134db 42%,#ff8a35 49%,#2a124e 60%,transparent 70%);
+  animation:holeSpin 5s linear infinite;
+  filter:drop-shadow(0 0 20px #9b48ff);
+}
+.blackhole:after {
+  content:"";
+  position:absolute;
+  inset:35px;
+  background:black;
+  border-radius:50%;
+}
+@keyframes spinPlanet {
+  from{transform:rotateY(0deg) rotateZ(-8deg)}
+  to{transform:rotateY(360deg) rotateZ(-8deg)}
+}
+@keyframes sunPulse {
+  from{transform:scale(.94)}
+  to{transform:scale(1.08)}
+}
+@keyframes holeSpin {
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+.galaxy-note {color:#aaa6d4;font-size:13px}
+
+/* MAP */
+.map-box {
+  min-height:290px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:radial-gradient(ellipse,#171c46,#060716);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.map-star {
+  position:absolute;
+  color:#a8a0ff;
+  cursor:pointer;
+  font-size:25px;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle {to{opacity:.35;transform:scale(.8)}}
+
+/* BLACK HOLE LAB */
+.lab {
+  text-align:center;
+  padding:25px;
+  border-radius:20px;
+  background:radial-gradient(circle,#35185d,#0a0a20 65%);
+}
+.lab-hole {
+  width:120px;height:120px;
+  border-radius:50%;
+  margin:25px auto;
+  background:radial-gradient(circle,#000 35%,#7b35e8 43%,#ff923c 55%,transparent 72%);
+  box-shadow:0 0 45px #a64dff;
+  transition:.3s;
+}
+input[type=range] {accent-color:#a36bff}
+
+/* QUIZ */
+#quizQuestion {font-size:20px}
+#quizAnswers {
+  display:grid;
+  gap:10px;
+  margin-top:15px;
+}
+#quizAnswers button {text-align:left}
+.correct {border-color:#31d68c!important}
+.wrong {border-color:#ff6565!important}
+
+/* PROFILE */
+.progress {
+  background:var(--panel2);
+  height:12px;
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress div {
+  height:100%;
+  background:linear-gradient(90deg,#7650ff,#31caff);
+  width:0%;
 }
 </style>
 </head>
-<body>
-<div id="stars"></div>
 
-<header id="home">
-<h1>КОСМОС ULTIMATE</h1>
-<p>Твоя персональная энциклопедия Вселенной 🚀</p>
+<body>
+
+<header>
+  <h1>КОСМОС ULTIMATE</h1>
+  <p>GALAXY EDITION • VERSION 4.0</p>
+  <div class="hero-orbit">
+    <div class="hero-sun"></div>
+    <div class="hero-planet"></div>
+  </div>
+  <p>Твоя персональная энциклопедия Вселенной</p>
 </header>
 
 <nav>
-<a href="#home">Главная</a>
-<a href="#planets">Планеты</a>
-<a href="#galaxies">Галактики</a>
-<a href="#favorites">Избранное</a>
-<a href="#quiz">Викторина</a>
-<button onclick="toggleTheme()">🌙 Тема</button>
+  <button onclick="go('home')">Главная</button>
+  <button onclick="go('solar')">Планеты</button>
+  <button onclick="go('galaxy3d')">3D GALAXY</button>
+  <button onclick="go('objects')">Объекты</button>
+  <button onclick="go('missions')">Миссии</button>
+  <button onclick="go('gallery')">Галерея</button>
+  <button onclick="go('lab')">Лаборатория</button>
+  <button onclick="go('quiz')">Викторина</button>
+  <button onclick="go('profile')">Профиль</button>
+  <button onclick="toggleTheme()">Тема</button>
 </nav>
 
-<main>
-<section class="hero">
-<h2>Добро пожаловать в бесконечность!</h2>
-<p>Изучай планеты, открывай галактики, узнавай тайны Вселенной и проверяй свои знания.</p>
-<button onclick="document.getElementById('planets').scrollIntoView({behavior:'smooth'})">Начать исследование 🚀</button>
+<main class="container">
+
+<section id="home">
+  <div class="hero">
+    <h2 class="section-title">Добро пожаловать в космос</h2>
+    <p class="subtitle">Исследуй планеты, звёзды и тайны Вселенной</p>
+    <button class="primary" onclick="go('galaxy3d')">Открыть 3D GALAXY ✦</button>
+    <button onclick="randomFact()">Случайный факт</button>
+    <div class="card" id="factBox" style="margin-top:20px">
+      <h3>Космический факт</h3>
+      <p>Нажми кнопку, чтобы узнать что-нибудь интересное!</p>
+    </div>
+  </div>
 </section>
 
-<h2>🔎 Поиск по Вселенной</h2>
-<div class="tools">
-<input id="search" placeholder="Например: Марс, Юпитер, галактика..." oninput="searchObjects()">
-<button onclick="clearSearch()">Очистить</button>
-</div>
-<p id="searchStatus" style="color:var(--muted)"></p>
+<section id="search">
+  <h2 class="section-title">Поиск по Вселенной</h2>
+  <input id="searchInput" placeholder="Например: Марс, Земля, Сатурн..." oninput="searchObjects()">
+  <div class="grid" id="searchResults"></div>
+</section>
 
-<h2>☀️ Солнечная система</h2>
 <section id="solar">
-<p>Наша звезда и восемь планет</p>
-<div class="solar">
-<div class="sun" title="Солнце"></div>
-<div class="orbit"><span>☿️</span></div>
-<div class="orbit"><span>♀️</span></div>
-<div class="orbit"><span>🌍</span></div>
-<div class="orbit"><span>🔴</span></div>
-<div class="orbit"><span>🟠</span></div>
-<div class="orbit"><span>🪐</span></div>
-<div class="orbit"><span>🔵</span></div>
-<div class="orbit"><span>🌊</span></div>
-</div>
-<p style="color:var(--muted)">Нажимай на карточки ниже, чтобы узнать больше.</p>
+  <h2 class="section-title">☀️ Солнечная система</h2>
+  <p class="subtitle">Нажми на планету, чтобы узнать о ней</p>
+  <div class="solar">
+    <div class="solar-object" onclick="showObject('sun')"><span class="sun-mini"></span>Солнце</div>
+    <div class="solar-object" onclick="showObject('mercury')"><span class="p-mercury"></span>Меркурий</div>
+    <div class="solar-object" onclick="showObject('venus')"><span class="p-venus"></span>Венера</div>
+    <div class="solar-object" onclick="showObject('earth')"><span class="p-earth"></span>Земля</div>
+    <div class="solar-object" onclick="showObject('mars')"><span class="p-mars"></span>Марс</div>
+    <div class="solar-object" onclick="showObject('jupiter')"><span class="p-jupiter"></span>Юпитер</div>
+    <div class="solar-object" onclick="showObject('saturn')"><span class="p-saturn"></span>Сатурн</div>
+    <div class="solar-object" onclick="showObject('uranus')"><span class="p-uranus"></span>Уран</div>
+    <div class="solar-object" onclick="showObject('neptune')"><span class="p-neptune"></span>Нептун</div>
+  </div>
+  <div id="objectInfo" class="card">
+    <h3>Выбери небесное тело</h3>
+    <p>Здесь появится информация о выбранном объекте.</p>
+  </div>
 </section>
 
-<h2 id="planets">🪐 Планеты</h2>
-<div class="grid" id="planetGrid"></div>
+<section id="galaxy3d">
+  <h2 class="section-title">✦ 3D GALAXY ✦</h2>
+  <p class="subtitle">Анимированные объёмные визуализации космических объектов</p>
+  <div class="galaxy-grid">
+    <article class="space-card">
+      <div class="space-stage"><div class="sphere earth"></div></div>
+      <h3>🌍 Земля</h3>
+      <p>Наш космический дом</p>
+      <p class="galaxy-note">Вращающаяся планета</p>
+    </article>
+    <article class="space-card">
+      <div class="space-stage"><div class="sphere moon"></div></div>
+      <h3>🌕 Луна</h3>
+      <p>Естественный спутник Земли</p>
+      <p class="galaxy-note">Лунные кратеры</p>
+    </article>
+    <article class="space-card">
+      <div class="space-stage"><div class="sphere mars"></div></div>
+      <h3>🔴 Марс</h3>
+      <p>Красная планета</p>
+      <p class="galaxy-note">Поверхность Марса</p>
+    </article>
+    <article class="space-card">
+      <div class="space-stage"><div class="sphere saturn"></div></div>
+      <h3>🪐 Сатурн</h3>
+      <p>Планета с кольцами</p>
+      <p class="galaxy-note">Вращающаяся модель</p>
+    </article>
+    <article class="space-card">
+      <div class="space-stage"><div class="sphere sun"></div></div>
+      <h3>☀️ Солнце</h3>
+      <p>Звезда нашей системы</p>
+      <p class="galaxy-note">Пульсирующее свечение</p>
+    </article>
+    <article class="space-card">
+      <div class="space-stage"><div class="blackhole"></div></div>
+      <h3>🌌 Чёрная дыра</h3>
+      <p>Таинственный объект Вселенной</p>
+      <p class="galaxy-note">Вращающийся диск</p>
+    </article>
+  </div>
+</section>
 
-<h2 id="galaxies">🌌 Галактики и космос</h2>
-<div class="grid" id="spaceGrid"></div>
+<section id="objects">
+  <h2 class="section-title">Космические объекты</h2>
+  <p class="subtitle">Знакомство с удивительными явлениями Вселенной</p>
+  <div class="grid" id="objectGrid"></div>
+</section>
 
-<h2 id="favorites">⭐ Избранное</h2>
-<p style="color:var(--muted)">Здесь находятся объекты, которые ты сохранил.</p>
-<div class="grid" id="favoriteGrid"></div>
+<section id="missions">
+  <h2 class="section-title">🚀 Космические миссии</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="big-icon">🌕</div>
+      <h3>Apollo 11</h3>
+      <p>Историческая пилотируемая миссия NASA, во время которой люди впервые высадились на Луну в 1969 году.</p>
+    </div>
+    <div class="card">
+      <div class="big-icon">🛰️</div>
+      <h3>Voyager 1</h3>
+      <p>Автоматический аппарат, запущенный в 1977 году. Он исследовал внешние планеты и продолжает путь в межзвёздном пространстве.</p>
+    </div>
+    <div class="card">
+      <div class="big-icon">🔴</div>
+      <h3>Perseverance</h3>
+      <p>Марсоход NASA, изучающий поверхность Марса и собирающий образцы пород.</p>
+    </div>
+    <div class="card">
+      <div class="big-icon">🔭</div>
+      <h3>James Webb</h3>
+      <p>Космический телескоп, исследующий далёкие галактики, звёзды и планетные системы.</p>
+    </div>
+  </div>
+</section>
 
-<div id="details">
-<h2 id="detailTitle"></h2>
-<p id="detailText"></p>
-<button onclick="closeDetails()">Закрыть</button>
-</div>
+<section id="gallery">
+  <h2 class="section-title">🌌 Космическая галерея</h2>
+  <p class="subtitle">Иллюстрации космических объектов</p>
+  <div class="grid">
+    <div class="card"><div class="big-icon">🌌</div><h3>Галактика</h3><p>Огромная система звёзд, газа и пыли.</p></div>
+    <div class="card"><div class="big-icon">🌠</div><h3>Метеор</h3><p>Светящийся след небольшого космического тела в атмосфере.</p></div>
+    <div class="card"><div class="big-icon">🪐</div><h3>Планеты</h3><p>Миры с удивительными особенностями.</p></div>
+    <div class="card"><div class="big-icon">✨</div><h3>Звёздное небо</h3><p>Множество далёких звёзд в космическом пространстве.</p></div>
+    <div class="card"><div class="big-icon">☄️</div><h3>Комета</h3><p>Ледяное тело, у которого возле Солнца появляется хвост.</p></div>
+    <div class="card"><div class="big-icon">🌑</div><h3>Затмение</h3><p>Явление, при котором одно небесное тело закрывает другое.</p></div>
+  </div>
+</section>
 
-<h2>💡 Космический факт</h2>
-<div class="fact">
-<p id="factText"></p>
-<button onclick="newFact()">Другой факт ✨</button>
-</div>
+<section id="map">
+  <h2 class="section-title">🗺️ Карта космических объектов</h2>
+  <p class="subtitle">Схематическая карта для знакомства с объектами</p>
+  <div class="map-box">
+    <span class="map-star" style="top:20%;left:20%" onclick="showObject('sun')">☀️</span>
+    <span class="map-star" style="top:40%;left:65%" onclick="showObject('earth')">🌍</span>
+    <span class="map-star" style="top:70%;left:35%" onclick="showObject('mars')">🔴</span>
+    <span class="map-star" style="top:25%;left:80%" onclick="showObject('saturn')">🪐</span>
+    <span class="map-star" style="top:65%;left:80%" onclick="showObject('blackhole')">🌌</span>
+    <span class="map-star" style="top:50%;left:45%" onclick="showObject('moon')">🌕</span>
+    <span style="font-size:45px;opacity:.5">✦</span>
+  </div>
+  <p class="subtitle">Нажми на символ, чтобы открыть объект</p>
+</section>
 
-<h2 id="quiz">🧠 Космическая викторина</h2>
-<div class="quiz">
-<h3 id="question"></h3>
-<div id="answers"></div>
-<div id="result"></div>
-<button onclick="nextQuestion()">Следующий вопрос →</button>
-<p id="score" style="color:var(--muted)">Счёт: 0</p>
-</div>
+<section id="lab">
+  <h2 class="section-title">🧪 Лаборатория чёрных дыр</h2>
+  <p class="subtitle">Игровая визуальная демонстрация</p>
+  <div class="lab">
+    <div class="lab-hole" id="labHole"></div>
+    <h3>Условная сила гравитации</h3>
+    <input type="range" min="1" max="100" value="40" id="gravity" oninput="changeGravity(this.value)">
+    <p id="gravityText">Уровень: 40</p>
+    <p>Изменяй ползунок и наблюдай за изменением свечения модели.</p>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2 class="section-title">🧠 Космическая викторина</h2>
+  <div class="card">
+    <p id="quizCount">Вопрос 1</p>
+    <h3 id="quizQuestion">Загрузка...</h3>
+    <div id="quizAnswers"></div>
+    <p id="quizFeedback"></p>
+    <button class="primary" id="nextQuestion" onclick="nextQuiz()" disabled>Следующий вопрос</button>
+  </div>
+</section>
+
+<section id="favorites">
+  <h2 class="section-title">⭐ Избранное</h2>
+  <div class="grid" id="favoriteGrid"></div>
+</section>
+
+<section id="profile">
+  <h2 class="section-title">🏆 Космический профиль</h2>
+  <div class="card">
+    <h3>Твой исследовательский уровень</h3>
+    <p>Уровень: <strong id="level">1</strong></p>
+    <p>Очки: <strong id="score">0</strong></p>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p id="progressText">0 / 50 очков до следующего уровня</p>
+    <h3>Достижения</h3>
+    <div id="achievements"></div>
+  </div>
+</section>
+
+<section id="secret">
+  <h2 class="section-title">🔐 Секретный архив</h2>
+  <div class="card" style="text-align:center">
+    <p>Попробуй открыть секретный раздел.</p>
+    <button class="primary" onclick="unlockSecret()">Открыть архив</button>
+    <div id="secretContent" class="hidden">
+      <h3>🌌 СЕКРЕТЫ ВСЕЛЕННОЙ</h3>
+      <p>Вселенная расширяется, а свет далёких галактик рассказывает нам о её прошлом.</p>
+      <p>Многие вопросы о космосе ещё ждут своих исследователей!</p>
+      <div class="big-icon">✨🚀🌠</div>
+    </div>
+  </div>
+</section>
 
 </main>
 
 <footer>
-КОСМОС ULTIMATE 3.0<br>
-Создано для исследователей Вселенной 🌌
+  <h3>КОСМОС ULTIMATE 4.0</h3>
+  <p>Исследуй. Узнавай. Открывай.</p>
+  <p>Создано для любителей космоса ✦</p>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Наверх</button>
 </footer>
 
-<button id="up" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-
 <script>
-const objects=[
-["☿️","Меркурий","Планета","Ближайшая к Солнцу планета.","Год на Меркурии длится 88 земных дней. Поверхность покрыта кратерами."],
-["♀️","Венера","Планета","Самая горячая планета.","Её плотная атмосфера удерживает тепло. Температура поверхности около 465°C."],
-["🌍","Земля","Планета","Наш космический дом.","Земля имеет жидкую воду на поверхности и известна существованием жизни."],
-["🔴","Марс","Планета","Красная планета.","На Марсе находится гора Олимп — гигантский вулкан высотой около 22 километров."],
-["🟠","Юпитер","Планета","Крупнейшая планета системы.","Большое Красное Пятно — огромная атмосферная буря."],
-["🪐","Сатурн","Планета","Планета с кольцами.","Кольца Сатурна состоят из частиц льда и камня."],
-["🔵","Уран","Планета","Ледяной гигант.","Ось вращения Урана сильно наклонена."],
-["🌊","Нептун","Планета","Далёкий ледяной гигант.","На Нептуне наблюдаются очень сильные ветры."],
-["🌌","Млечный Путь","Галактика","Наша родная галактика.","Солнечная система находится в одном из её спиральных рукавов."],
-["🌀","Андромеда","Галактика","Ближайшая крупная спиральная галактика.","Она находится примерно в 2,5 миллиона световых лет от нас."],
-["✨","Туманность Ориона","Туманность","Область рождения звёзд.","Внутри неё формируются новые звёзды."],
-["🕳️","Чёрные дыры","Объект","Области с невероятно сильной гравитацией.","Даже свет не может покинуть область за горизонтом событий."],
-["💫","Нейтронные звёзды","Звезда","Очень плотные остатки звёзд.","Они образуются после некоторых звёздных взрывов."],
-["🛰️","МКС","Космическая станция","Орбитальная научная лаборатория.","Станция обращается вокруг Земли примерно за 90 минут."],
-["🔭","Телескоп Уэбба","Телескоп","Космическая обсерватория.","Исследует раннюю Вселенную, звёзды и далёкие планеты."]
-];
+const objects = {
+  sun:{name:"Солнце",icon:"☀️",description:"Солнце — звезда в центре нашей Солнечной системы. Оно даёт Земле свет и тепло."},
+  mercury:{name:"Меркурий",icon:"🌑",description:"Меркурий — ближайшая к Солнцу планета. У него почти нет атмосферы."},
+  venus:{name:"Венера",icon:"🟠",description:"Венера обладает очень плотной атмосферой и является самой горячей планетой Солнечной системы."},
+  earth:{name:"Земля",icon:"🌍",description:"Земля — наша планета. На её поверхности существует жидкая вода и известная нам жизнь."},
+  moon:{name:"Луна",icon:"🌕",description:"Луна — естественный спутник Земли. Её поверхность покрыта кратерами."},
+  mars:{name:"Марс",icon:"🔴",description:"Марс называют Красной планетой. На нём работают исследовательские аппараты."},
+  jupiter:{name:"Юпитер",icon:"🟤",description:"Юпитер — крупнейшая планета Солнечной системы. У него есть множество спутников."},
+  saturn:{name:"Сатурн",icon:"🪐",description:"Сатурн знаменит своей системой колец, состоящей преимущественно из частиц льда и камня."},
+  uranus:{name:"Уран",icon:"🔵",description:"Уран — ледяной гигант, который вращается вокруг оси с очень большим наклоном."},
+  neptune:{name:"Нептун",icon:"🔷",description:"Нептун — далёкий ледяной гигант с очень сильными ветрами."},
+  blackhole:{name:"Чёрная дыра",icon:"🌌",description:"Чёрная дыра — область пространства-времени с настолько сильной гравитацией, что даже свет не может её покинуть."}
+};
 
-let favorites=JSON.parse(localStorage.getItem("cosmosFavorites")||"[]");
-let filtered=[...objects];
-let current=0,score=0,answered=false;
-
-function card(item){
-let saved=favorites.includes(item[1]);
-return `<div class="card">
-<button class="favorite" onclick="toggleFavorite('${item[1]}')">${saved?"★":"☆"}</button>
-<div class="emoji">${item[0]}</div>
-<h3>${item[1]}</h3>
-<p>${item[3]}</p>
-<button class="open" onclick="showDetails('${item[1]}')">Подробнее</button>
-</div>`;
+function go(id) {
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
 
-function render(id,list){
-document.getElementById(id).innerHTML=list.map(card).join("");
+function showObject(id) {
+  const obj=objects[id];
+  if(!obj)return;
+  document.getElementById("objectInfo").innerHTML=
+    `<div class="big-icon">${obj.icon}</div><h3>${obj.name}</h3><p>${obj.description}</p><button onclick="addFavorite('${id}')">⭐ В избранное</button>`;
+  const seen=JSON.parse(localStorage.getItem("seenObjects")||"[]");
+  if(!seen.includes(id)){
+    seen.push(id);
+    localStorage.setItem("seenObjects",JSON.stringify(seen));
+    addScore(10);
+  }
 }
-function renderAll(){
-render("planetGrid",objects.filter(x=>x[2]==="Планета"));
-render("spaceGrid",objects.filter(x=>x[2]!=="Планета"));
-renderFavorites();
+
+function makeCards() {
+  const grid=document.getElementById("objectGrid");
+  grid.innerHTML="";
+  Object.entries(objects).forEach(([id,obj])=>{
+    grid.innerHTML+=`<div class="card">
+      <div class="big-icon">${obj.icon}</div>
+      <h3>${obj.name}</h3>
+      <p>${obj.description}</p>
+      <button onclick="showObject('${id}');go('solar')">Изучить</button>
+      <button onclick="addFavorite('${id}')">⭐</button>
+    </div>`;
+  });
 }
-function renderFavorites(){
-let list=objects.filter(x=>favorites.includes(x[1]));
-document.getElementById("favoriteGrid").innerHTML=
-list.length?list.map(card).join(""):"<p>Пока ничего нет. Нажми ☆ на карточке объекта!</p>";
+
+function searchObjects() {
+  const q=document.getElementById("searchInput").value.toLowerCase();
+  const result=document.getElementById("searchResults");
+  result.innerHTML="";
+  Object.entries(objects).filter(([id,o])=>
+    o.name.toLowerCase().includes(q)||o.description.toLowerCase().includes(q)
+  ).forEach(([id,o])=>{
+    result.innerHTML+=`<div class="card"><h3>${o.icon} ${o.name}</h3><p>${o.description}</p><button onclick="showObject('${id}');go('solar')">Открыть</button></div>`;
+  });
 }
-function toggleFavorite(name){
-if(favorites.includes(name)){
-favorites=favorites.filter(x=>x!==name);
-}else{favorites.push(name)}
-localStorage.setItem("cosmosFavorites",JSON.stringify(favorites));
-renderAll();
-searchObjects();
+
+function addFavorite(id) {
+  let fav=JSON.parse(localStorage.getItem("favorites")||"[]");
+  if(!fav.includes(id))fav.push(id);
+  localStorage.setItem("favorites",JSON.stringify(fav));
+  renderFavorites();
 }
-function showDetails(name){
-let item=objects.find(x=>x[1]===name);
-if(!item)return;
-document.getElementById("detailTitle").textContent=item[0]+" "+item[1];
-document.getElementById("detailText").textContent=item[3]+" "+item[4];
-document.getElementById("details").style.display="block";
-document.getElementById("details").scrollIntoView({behavior:"smooth"});
+
+function renderFavorites() {
+  const fav=JSON.parse(localStorage.getItem("favorites")||"[]");
+  const grid=document.getElementById("favoriteGrid");
+  grid.innerHTML="";
+  if(!fav.length){grid.innerHTML="<p>Пока ничего нет. Добавь объекты в избранное!</p>";return;}
+  fav.forEach(id=>{
+    const o=objects[id];
+    if(o)grid.innerHTML+=`<div class="card"><h3>${o.icon} ${o.name}</h3><p>${o.description}</p><button onclick="showObject('${id}');go('solar')">Открыть</button><button onclick="removeFavorite('${id}')">Удалить</button></div>`;
+  });
 }
-function closeDetails(){
-document.getElementById("details").style.display="none";
+
+function removeFavorite(id) {
+  let fav=JSON.parse(localStorage.getItem("favorites")||"[]");
+  fav=fav.filter(x=>x!==id);
+  localStorage.setItem("favorites",JSON.stringify(fav));
+  renderFavorites();
 }
-function searchObjects(){
-let q=document.getElementById("search").value.toLowerCase().trim();
-filtered=objects.filter(x=>x.join(" ").toLowerCase().includes(q));
-document.getElementById("searchStatus").textContent=
-q?"Найдено объектов: "+filtered.length:"";
-render("planetGrid",filtered.filter(x=>x[2]==="Планета"));
-render("spaceGrid",filtered.filter(x=>x[2]!=="Планета"));
-}
-function clearSearch(){
-document.getElementById("search").value="";
-searchObjects();
-}
-function toggleTheme(){
-document.body.classList.toggle("light");
-localStorage.setItem("cosmosTheme",
-document.body.classList.contains("light")?"light":"dark");
-}
-if(localStorage.getItem("cosmosTheme")==="light"){
-document.body.classList.add("light");
-}
+
 const facts=[
 "Свет от Солнца достигает Земли примерно за 8 минут 20 секунд.",
-"Венера вращается вокруг своей оси в необычном направлении.",
+"На Венере сутки длиннее её года.",
 "Юпитер — крупнейшая планета Солнечной системы.",
-"Млечный Путь содержит огромное количество звёзд.",
-"Нептун был открыт в 1846 году.",
-"Сатурн известен своей системой колец.",
-"Телескоп Джеймса Уэбба наблюдает космос в инфракрасном диапазоне."
+"Следы астронавтов на Луне могут сохраняться очень долго.",
+"У Сатурна есть впечатляющая система колец.",
+"Галактика Млечный Путь содержит огромное количество звёзд.",
+"Нейтронные звёзды обладают невероятно высокой плотностью."
 ];
-function newFact(){
-document.getElementById("factText").textContent=
-facts[Math.floor(Math.random()*facts.length)];
+
+function randomFact() {
+  const f=facts[Math.floor(Math.random()*facts.length)];
+  document.getElementById("factBox").innerHTML=`<h3>✨ Новый факт</h3><p>${f}</p>`;
 }
+
+function changeGravity(v) {
+  const hole=document.getElementById("labHole");
+  hole.style.transform=`scale(${0.7+v/180})`;
+  hole.style.boxShadow=`0 0 ${v/2}px #a64dff,0 0 ${v}px #ff923c`;
+  document.getElementById("gravityText").textContent="Уровень: "+v;
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("light");
+  localStorage.setItem("cosmosTheme",document.body.classList.contains("light")?"light":"dark");
+}
+
+function addScore(n) {
+  let score=Number(localStorage.getItem("cosmosScore")||0)+n;
+  localStorage.setItem("cosmosScore",score);
+  renderProfile();
+}
+
+function renderProfile() {
+  const score=Number(localStorage.getItem("cosmosScore")||0);
+  const level=Math.floor(score/50)+1;
+  const progress=score%50;
+  document.getElementById("score").textContent=score;
+  document.getElementById("level").textContent=level;
+  document.getElementById("progressBar").style.width=(progress/50*100)+"%";
+  document.getElementById("progressText").textContent=progress+" / 50 очков до следующего уровня";
+  const seen=JSON.parse(localStorage.getItem("seenObjects")||"[]");
+  const achievements=[];
+  if(seen.length>=1)achievements.push("🔭 Первый исследователь");
+  if(seen.length>=5)achievements.push("🌍 Исследователь планет");
+  if(seen.length>=10)achievements.push("🌌 Знаток Вселенной");
+  if(score>=100)achievements.push("🏆 Космический эксперт");
+  document.getElementById("achievements").innerHTML=achievements.length?achievements.map(a=>"<p>"+a+"</p>").join(""):"<p>Изучай космос, чтобы получить достижения!</p>";
+}
+
+function unlockSecret() {
+  const password=prompt("Введи секретное слово:");
+  if(password && password.toLowerCase()==="космос") {
+    document.getElementById("secretContent").classList.remove("hidden");
+    addScore(10);
+  } else if(password!==null) {
+    alert("Неверное слово!");
+  }
+}
+
 const questions=[
-{q:"Какая планета самая большая?",a:["Марс","Юпитер","Земля"],c:1},
-{q:"Как называется наша галактика?",a:["Андромеда","Орион","Млечный Путь"],c:2},
-{q:"Какая планета известна своими кольцами?",a:["Сатурн","Меркурий","Венера"],c:0},
-{q:"Какая звезда находится ближе всего к Земле?",a:["Сириус","Солнце","Полярная звезда"],c:1},
-{q:"На какой планете находится гора Олимп?",a:["Марс","Нептун","Уран"],c:0},
-{q:"Какой телескоп изучает Вселенную в инфракрасном диапазоне?",a:["Хаббл","Джеймс Уэбб","Галилео"],c:1}
+  {q:"Какая планета ближе всего к Солнцу?",a:["Земля","Меркурий","Марс"],c:1},
+  {q:"Как называется наша галактика?",a:["Андромеда","Млечный Путь","Сомбреро"],c:1},
+  {q:"Какая планета известна своими кольцами?",a:["Сатурн","Венера","Меркурий"],c:0},
+  {q:"Какой объект является звездой?",a:["Луна","Марс","Солнце"],c:2},
+  {q:"Как называется спутник Земли?",a:["Фобос","Луна","Европа"],c:1},
+  {q:"На какой планете находится Большое Красное Пятно?",a:["Юпитер","Нептун","Земля"],c:0}
 ];
-function showQuestion(){
-let q=questions[current];
-answered=false;
-document.getElementById("question").textContent=q.q;
-document.getElementById("result").textContent="";
-document.getElementById("answers").innerHTML=q.a.map((a,i)=>
-`<button class="answer" onclick="checkAnswer(${i})">${a}</button>`
-).join("");
+
+let quizIndex=0;
+let quizLocked=false;
+
+function renderQuiz() {
+  const q=questions[quizIndex];
+  document.getElementById("quizCount").textContent=`Вопрос ${quizIndex+1} из ${questions.length}`;
+  document.getElementById("quizQuestion").textContent=q.q;
+  document.getElementById("quizFeedback").textContent="";
+  document.getElementById("nextQuestion").disabled=true;
+  document.getElementById("nextQuestion").textContent=quizIndex===questions.length-1?"Завершить":"Следующий вопрос";
+  quizLocked=false;
+  const answers=document.getElementById("quizAnswers");
+  answers.innerHTML="";
+  q.a.forEach((answer,i)=>{
+    const b=document.createElement("button");
+    b.textContent=answer;
+    b.onclick=()=>answerQuiz(i,b);
+    answers.appendChild(b);
+  });
 }
-function checkAnswer(i){
-if(answered)return;
-answered=true;
-let q=questions[current];
-if(i===q.c){
-score++;
-document.getElementById("result").textContent="Верно! Отличная работа! 🚀";
-}else{
-document.getElementById("result").textContent=
-"Не совсем! Правильный ответ: "+q.a[q.c];
+
+function answerQuiz(i,button) {
+  if(quizLocked)return;
+  quizLocked=true;
+  const q=questions[quizIndex];
+  const buttons=document.querySelectorAll("#quizAnswers button");
+  buttons.forEach((b,index)=>{
+    b.disabled=true;
+    if(index===q.c)b.classList.add("correct");
+  });
+  if(i===q.c) {
+    document.getElementById("quizFeedback").textContent="Правильно! +10 очков 🎉";
+    addScore(10);
+  } else {
+    button.classList.add("wrong");
+    document.getElementById("quizFeedback").textContent="Не совсем! Правильный ответ подсвечен.";
+  }
+  document.getElementById("nextQuestion").disabled=false;
 }
-document.getElementById("score").textContent="Счёт: "+score;
+
+function nextQuiz() {
+  quizIndex++;
+  if(quizIndex>=questions.length) {
+    alert("Викторина завершена! Отличная работа!");
+    quizIndex=0;
+  }
+  renderQuiz();
 }
-function nextQuestion(){
-current=(current+1)%questions.length;
-showQuestion();
-}
-window.addEventListener("scroll",()=>{
-document.getElementById("up").style.display=
-window.scrollY>300?"block":"none";
-});
-renderAll();
-newFact();
-showQuestion();
+
+if(localStorage.getItem("cosmosTheme")==="light")document.body.classList.add("light");
+makeCards();
+renderFavorites();
+renderProfile();
+renderQuiz();
+searchObjects();
 </script>
 </body>
 </html>
