@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КОСМОС ULTIMATE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:radial-gradient(ellipse at top,#18275a,#080b20 55%,#02030b);
+ min-height:100vh;
+}
+header{text-align:center;padding:55px 15px 35px}
+h1{
+ font-size:clamp(38px,9vw,65px);
+ margin:0;
+ background:linear-gradient(90deg,#69d9ff,#bd91ff,#fff);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+header p{color:#bdc9ee;font-size:17px}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px}
+nav a{
+ color:white;text-decoration:none;padding:12px 17px;
+ border:1px solid #5265a0;border-radius:25px;
+}
+nav a:hover{background:#394b91}
+main{max-width:1100px;margin:auto;padding:20px}
+h2{color:#91d9ff;margin-top:35px}
+.intro{
+ background:#182447aa;border:1px solid #5169a3;
+ padding:25px;border-radius:20px;text-align:center;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{
+ background:linear-gradient(145deg,#192c53,#10142d);
+ border:1px solid #435a91;border-radius:18px;
+ padding:22px;text-align:center;cursor:pointer;
+ transition:.3s;min-height:190px;
+}
+.card:hover{transform:translateY(-7px);border-color:#8ce5ff;box-shadow:0 10px 30px #4b80ff44}
+.planet{font-size:65px;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(8deg)}}
+.card h3{color:#a8dfff}
+.card p{color:#c4cee8;line-height:1.5}
+button{
+ background:#526fd2;color:white;border:0;padding:12px 20px;
+ border-radius:20px;font-size:15px;cursor:pointer;margin-top:10px
+}
+button:hover{background:#7696ff}
+#details{
+ display:none;background:#17264b;border:1px solid #7c9eff;
+ border-radius:20px;padding:25px;margin-top:25px;line-height:1.7
+}
+footer{text-align:center;padding:40px;color:#8898c6}
+.star{position:fixed;width:2px;height:2px;background:white;border-radius:50%;animation:twinkle 3s infinite alternate;pointer-events:none}
+@keyframes twinkle{to{opacity:.15;transform:scale(1.8)}}
+</style>
+</head>
+<body>
+<header>
+<h1>КОСМОС ULTIMATE</h1>
+<p>Исследуй бесконечность. Открывай неизвестное.</p>
+</header>
+
+<nav>
+<a href="#planets">Планеты</a>
+<a href="#space">Глубокий космос</a>
+<a href="#discoveries">Открытия</a>
+</nav>
+
+<main>
+<section class="intro">
+<h2>Добро пожаловать во Вселенную!</h2>
+<p>Здесь ты можешь исследовать планеты, узнавать тайны галактик и открывать удивительные факты о космосе.</p>
+</section>
+
+<h2 id="planets">🪐 Планеты Солнечной системы</h2>
+<div class="grid" id="planetGrid"></div>
+
+<h2 id="space">🌌 Глубокий космос</h2>
+<div class="grid" id="spaceGrid"></div>
+
+<h2 id="discoveries">🔭 Тайны и открытия</h2>
+<div class="grid" id="discoveryGrid"></div>
+
+<div id="details">
+<h2 id="detailTitle"></h2>
+<p id="detailText"></p>
+<button onclick="closeDetails()">Закрыть</button>
+</div>
+</main>
+
+<footer>КОСМОС ULTIMATE © 2026 · Исследуй Вселенную 🚀</footer>
+
+<script>
+const planets=[
+["☿️","Меркурий","Ближайшая к Солнцу планета. Здесь почти нет атмосферы, а поверхность покрыта кратерами.","Меркурий совершает оборот вокруг Солнца всего за 88 земных дней."],
+["♀️","Венера","Планета с очень плотной атмосферой и невероятно высокой температурой поверхности.","Венера вращается вокруг своей оси в противоположную сторону относительно большинства планет."],
+["🌍","Земля","Наш дом. Единственная известная планета, на которой существует жизнь.","Около 71% поверхности Земли покрыто водой."],
+["🔴","Марс","Красная планета с огромными вулканами, долинами и следами древней воды.","На Марсе находится Олимп — один из крупнейших известных вулканов Солнечной системы."],
+["🟠","Юпитер","Самая большая планета Солнечной системы. Это газовый гигант.","Большое Красное Пятно — гигантская буря, наблюдаемая уже много лет."],
+["🪐","Сатурн","Газовый гигант, знаменитый своими красивыми кольцами.","Его кольца состоят преимущественно из частиц льда и камня."],
+["🔵","Уран","Ледяной гигант с необычным наклоном оси вращения.","Уран вращается почти лёжа на боку."],
+["🌊","Нептун","Далёкий ледяной гигант с очень сильными ветрами.","Нептун был открыт в 1846 году."]
+];
+
+const space=[
+["🕳️","Чёрные дыры","Области пространства, гравитация которых настолько сильна, что даже свет не может покинуть их.","Учёные изучают чёрные дыры по воздействию на окружающее вещество."],
+["🌌","Млечный Путь","Галактика, в которой находится наша Солнечная система.","В ней находятся сотни миллиардов звёзд."],
+["✨","Туманности","Огромные облака газа и пыли, в которых могут рождаться новые звёзды.","Некоторые туманности светятся благодаря излучению близких звёзд."],
+["🌠","Сверхновые","Мощные вспышки, происходящие на заключительных этапах жизни некоторых звёзд.","Такие события помогают распространять тяжёлые химические элементы."]
+];
+
+const discoveries=[
+["🔭","Телескоп Джеймса Уэбба","Космическая обсерватория, которая исследует раннюю Вселенную, звёзды и далёкие планеты.","Она наблюдает космос преимущественно в инфракрасном диапазоне."],
+["🛰️","Международная космическая станция","Орбитальная лаборатория, где учёные проводят научные эксперименты.","Она обращается вокруг Земли примерно за 90 минут."],
+["🪐","Экзопланеты","Планеты, которые находятся за пределами нашей Солнечной системы.","Учёные обнаружили тысячи таких планет."],
+["🌌","Большой взрыв","Научная модель, описывающая раннее расширение Вселенной.","Возраст Вселенной оценивается примерно в 13,8 миллиарда лет."]
+];
+
+function createCards(items,target){
+ const grid=document.getElementById(target);
+ items.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="card";
+  card.innerHTML=`<div class="planet">${item[0]}</div><h3>${item[1]}</h3><p>${item[2]}</p><button>Подробнее</button>`;
+  card.onclick=()=>showDetails(item);
+  grid.appendChild(card);
+ });
+}
+
+function showDetails(item){
+ document.getElementById("detailTitle").textContent=item[0]+" "+item[1];
+ document.getElementById("detailText").textContent=item[2]+" "+item[3];
+ document.getElementById("details").style.display="block";
+ document.getElementById("details").scrollIntoView({behavior:"smooth"});
+}
+function closeDetails(){
+ document.getElementById("details").style.display="none";
+}
+
+createCards(planets,"planetGrid");
+createCards(space,"spaceGrid");
+createCards(discoveries,"discoveryGrid");
+
+for(let i=0;i<100;i++){
+ const star=document.createElement("div");
+ star.className="star";
+ star.style.left=Math.random()*100+"%";
+ star.style.top=Math.random()*100+"%";
+ star.style.animationDelay=Math.random()*3+"s";
+ document.body.appendChild(star);
+}
+</script>
+</body>
+</html>
