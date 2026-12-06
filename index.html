@@ -1,693 +1,1202 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>КОСМОС ULTIMATE 6.0</title>
+<meta name="theme-color" content="#050817">
+<title>КОСМОС ULTIMATE EXTREME 8.0</title>
 
 <style>
+:root{
+  --bg:#050817;
+  --panel:#101832;
+  --panel2:#151f40;
+  --blue:#65caff;
+  --purple:#a78bfa;
+  --text:#f4f6ff;
+  --muted:#a5b1d1;
+  --border:#29365d;
+}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{
-  background:#030611;
-  color:#fff;
+  background:var(--bg);
+  color:var(--text);
   font-family:Arial,sans-serif;
+  line-height:1.5;
   overflow-x:hidden;
 }
-header{
-  padding:22px 16px;
-  text-align:center;
-  background:linear-gradient(120deg,#080d24,#171044,#07172e);
-  border-bottom:1px solid #343b70;
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+#stars{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:-1;
 }
-header h1{
-  font-size:clamp(25px,6vw,42px);
+header{
+  position:relative;
+  padding:18px 16px;
+  text-align:center;
+  background:linear-gradient(120deg,#080e25,#17113b,#071a35);
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+}
+.header-glow{
+  position:absolute;
+  width:280px;height:280px;
+  border-radius:50%;
+  background:#6045ff;
+  filter:blur(110px);
+  opacity:.2;
+  top:-200px;left:50%;
+  transform:translateX(-50%);
+}
+.logo{
+  position:relative;
+  font-size:clamp(25px,6vw,43px);
   letter-spacing:3px;
-  background:linear-gradient(90deg,#72d8ff,#b99aff,#fff);
+  font-weight:900;
+  background:linear-gradient(90deg,#73ddff,#b69aff,#fff);
   -webkit-background-clip:text;
   color:transparent;
 }
-header p{color:#9da9d5;margin-top:8px;font-size:13px}
-main{max-width:1100px;margin:auto;padding:18px}
-.intro{
-  text-align:center;
-  padding:25px 10px;
-}
-.intro h2{font-size:27px;margin-bottom:10px}
-.intro p{color:#aeb9d8;line-height:1.6}
-.engine{
-  margin-top:15px;
-  background:linear-gradient(145deg,#0a1024,#111b39);
-  border:1px solid #293963;
-  border-radius:20px;
-  overflow:hidden;
-  box-shadow:0 0 35px #243b8130;
-}
-.engine-head{
-  padding:17px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  border-bottom:1px solid #293963;
-}
-.engine-head h2{font-size:18px}
-.status{font-size:12px;color:#7ce4c1}
-#planet3d{
-  width:100%;
-  height:420px;
+.subtitle{
   position:relative;
-  background:radial-gradient(ellipse at center,#15234b 0%,#080e22 45%,#02040d 100%);
-  overflow:hidden;
-  touch-action:none;
-}
-#planet3d canvas{
-  display:block;
-  width:100%;
-  height:100%;
-}
-.loading{
-  position:absolute;
-  left:50%;
-  top:50%;
-  transform:translate(-50%,-50%);
-  color:#b9c8ff;
-  font-size:13px;
-  text-align:center;
-  pointer-events:none;
-  z-index:2;
-}
-.controls-hint{
-  text-align:center;
-  color:#8492bb;
-  font-size:12px;
-  padding:12px;
-}
-.planet-list{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
-  gap:10px;
-  padding:15px;
-}
-.planet-button{
-  border:1px solid #293963;
-  background:#0c1530;
-  color:white;
-  padding:13px 8px;
-  border-radius:12px;
-  cursor:pointer;
-  transition:.2s;
-  font-size:14px;
-}
-.planet-button:hover,.planet-button.active{
-  border-color:#8b9dff;
-  background:#202d59;
-  box-shadow:0 0 15px #647bff40;
-}
-.planet-button small{
-  display:block;
-  color:#8fa2d8;
+  color:#aebbe0;
+  font-size:11px;
+  letter-spacing:3px;
   margin-top:5px;
+}
+nav{
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:10px;
+  background:#080e20ed;
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(14px);
+  scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none}
+nav a{
+  white-space:nowrap;
+  font-size:12px;
+  padding:9px 12px;
+  border:1px solid #27365d;
+  border-radius:20px;
+  color:#c6d2f5;
+}
+nav a:hover{background:#24345e;color:white}
+main{max-width:1120px;margin:auto;padding:16px}
+.hero{
+  min-height:320px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:45px 18px;
+  background:
+    linear-gradient(180deg,#080d1a66,#080d1acc),
+    url("https://images-assets.nasa.gov/image/PIA12348/PIA12348~orig.jpg") center/cover;
+  border:1px solid var(--border);
+  border-radius:24px;
+  overflow:hidden;
+}
+.hero-tag{
+  color:#9ddcff;
+  font-size:11px;
+  letter-spacing:3px;
+  margin-bottom:15px;
+}
+.hero h1{
+  font-size:clamp(32px,7vw,62px);
+  line-height:1.08;
+  max-width:800px;
+  text-shadow:0 5px 30px #000;
+}
+.hero p{
+  max-width:600px;
+  color:#d1dcf5;
+  margin-top:15px;
+}
+.primary-btn{
+  display:inline-block;
+  margin-top:23px;
+  padding:13px 22px;
+  border-radius:30px;
+  color:#071020;
+  font-weight:bold;
+  background:linear-gradient(90deg,#74dfff,#b8a0ff);
+  border:0;
+}
+.section{
+  margin-top:35px;
+  scroll-margin-top:75px;
+}
+.section-title{
+  margin-bottom:15px;
+}
+.section-title small{
+  color:var(--blue);
+  letter-spacing:2px;
   font-size:10px;
 }
-.info{
-  margin-top:16px;
-  padding:20px;
-  border:1px solid #293963;
-  border-radius:17px;
-  background:linear-gradient(145deg,#0d1530,#080d1d);
+.section-title h2{
+  font-size:clamp(23px,5vw,32px);
+  margin-top:4px;
 }
-.info h2{font-size:25px;margin-bottom:10px}
-.info p{color:#b6c2e2;line-height:1.7}
-.facts{
+.section-title p{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:5px;
+}
+.search-wrap{margin-top:20px}
+.search{
+  width:100%;
+  background:#0e1730;
+  border:1px solid var(--border);
+  color:white;
+  border-radius:13px;
+  padding:14px 16px;
+  outline:none;
+}
+.search:focus{border-color:var(--blue)}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:13px;
+}
+.card{
+  background:linear-gradient(145deg,#111b38,#0b1228);
+  border:1px solid var(--border);
+  border-radius:17px;
+  overflow:hidden;
+  transition:.25s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:#7189d1;
+  box-shadow:0 12px 35px #0005;
+}
+.card img{
+  width:100%;
+  height:155px;
+  object-fit:cover;
+  display:block;
+  background:#111b36;
+}
+.card-body{padding:15px}
+.card h3{font-size:17px;margin-bottom:7px}
+.card p{font-size:13px;color:var(--muted)}
+.tag{
+  display:inline-block;
+  color:#9ddcff;
+  background:#172b4b;
+  border:1px solid #29466d;
+  padding:4px 8px;
+  border-radius:20px;
+  font-size:10px;
+  margin-bottom:9px;
+}
+.card-button{
+  margin-top:12px;
+  padding:9px 13px;
+  border-radius:9px;
+  color:white;
+  background:#1b2b53;
+  border:1px solid #40578e;
+}
+.panel{
+  padding:18px;
+  background:linear-gradient(145deg,#111b38,#0a1228);
+  border:1px solid var(--border);
+  border-radius:18px;
+}
+.panel p{color:var(--muted);font-size:14px}
+.stats{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
   gap:10px;
-  margin-top:18px;
+  margin-top:16px;
 }
-.fact{
-  background:#111d3a;
-  padding:13px;
+.stat{
+  background:#172342;
+  padding:15px;
   border-radius:12px;
 }
-.fact span{display:block;color:#8195c8;font-size:11px;margin-bottom:7px}
-.fact strong{font-size:14px}
-.action-row{
+.stat strong{
+  display:block;
+  font-size:23px;
+  color:#9bdcff;
+}
+.stat span{font-size:11px;color:var(--muted)}
+/* NASA gallery */
+.gallery-tools{
   display:flex;
+  gap:9px;
   flex-wrap:wrap;
-  gap:10px;
-  padding:0 15px 16px;
+  margin-bottom:14px;
+}
+.gallery-tools input{
+  flex:1;
+  min-width:170px;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#0e1730;
+  color:white;
 }
 .action{
-  background:#182650;
+  border:1px solid #40578e;
+  background:#1b2b53;
   color:white;
-  border:1px solid #455c9b;
-  padding:11px 16px;
+  padding:11px 14px;
   border-radius:10px;
-  cursor:pointer;
 }
-.action:active{transform:scale(.97)}
-footer{
+.message{font-size:12px;color:var(--muted);margin:12px 0}
+.gallery-card img{height:180px}
+.gallery-card button{width:100%}
+.empty{color:var(--muted);padding:15px}
+/* Universe map */
+.universe-map{
+  position:relative;
+  min-height:390px;
+  overflow:hidden;
+  border-radius:18px;
+  border:1px solid #394777;
+  background:
+    radial-gradient(circle at 50% 48%,#493b88 0,#1b2250 13%,transparent 38%),
+    radial-gradient(circle at 20% 20%,#253e70 0,transparent 25%),
+    radial-gradient(circle at 80% 75%,#35235f 0,transparent 30%),
+    #050a1b;
+}
+.map-orbit{
+  position:absolute;
+  border:1px solid #8295d655;
+  border-radius:50%;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+}
+.orbit1{width:150px;height:150px}
+.orbit2{width:270px;height:270px}
+.orbit3{width:390px;height:390px}
+.map-center{
+  position:absolute;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  width:75px;height:75px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#ffe28a 25%,#e88a39 60%,#77321d);
+  box-shadow:0 0 45px #ffb65d;
+}
+.map-point{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  border:1px solid #7794db;
+  background:#111d3c;
+  color:white;
+  padding:8px 11px;
+  border-radius:20px;
+  font-size:11px;
+  white-space:nowrap;
+  z-index:2;
+}
+.map-point:hover{background:#344c86}
+.point1{left:50%;top:19%}
+.point2{left:17%;top:50%}
+.point3{left:83%;top:50%}
+.point4{left:50%;top:81%}
+.point5{left:22%;top:23%}
+.point6{left:78%;top:77%}
+.map-info{
+  margin-top:13px;
+  padding:15px;
+  border-radius:12px;
+  background:#111b38;
+  color:#c5d1ed;
+  min-height:65px;
+  font-size:13px;
+}
+/* Black hole */
+.lab-visual{
+  height:230px;
+  border-radius:15px;
+  background:radial-gradient(ellipse at center,#ffb45b 0,#8e3b9e 12%,#252a68 27%,#080d20 60%);
+  position:relative;
+  overflow:hidden;
+  margin:15px 0;
+}
+.black-hole{
+  position:absolute;
+  width:100px;height:100px;
+  border-radius:50%;
+  background:#000;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 30px 15px #ff8b4c88,0 0 75px 25px #784aff66;
+}
+.lab-visual:before,.lab-visual:after{
+  content:"";
+  position:absolute;
+  width:250px;height:80px;
+  border:8px solid #ffbd71;
+  border-left-color:transparent;
+  border-right-color:#a65aff;
+  border-radius:50%;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%) rotate(-22deg);
+  filter:blur(2px);
+}
+.lab-visual:after{
+  width:310px;height:110px;
+  border-width:2px;
+  opacity:.5;
+  transform:translate(-50%,-50%) rotate(28deg);
+}
+.range-row{margin-top:15px}
+.range-row label{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+input[type=range]{width:100%;margin-top:12px;accent-color:#9e8cff}
+.result{
+  margin-top:14px;
+  padding:14px;
+  background:#18264b;
+  border-radius:12px;
+  color:#d6e2ff;
+  font-size:13px;
+}
+/* Exoplanets */
+.planet-facts{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.planet-facts span{
+  font-size:10px;
+  color:#c9d6ff;
+  background:#1b2a50;
+  padding:5px 8px;
+  border-radius:20px;
+}
+/* Quiz */
+.quiz-question{
+  font-size:19px;
+  font-weight:bold;
+  margin-bottom:16px;
+}
+.answers{display:grid;gap:9px}
+.answer{
+  padding:13px;
+  text-align:left;
+  border-radius:11px;
+  color:white;
+  background:#172342;
+  border:1px solid #34466f;
+}
+.answer:hover{border-color:#8b9cff}
+.answer.correct{background:#164535;border-color:#3fbd8b}
+.answer.wrong{background:#51232f;border-color:#cf6476}
+.quiz-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:17px;
+  color:var(--muted);
+  font-size:13px;
+}
+/* Archive */
+.archive-lock{
   text-align:center;
-  color:#68799f;
-  padding:30px 10px;
+  padding:25px 10px;
+}
+.archive-lock input{
+  display:block;
+  width:100%;
+  max-width:300px;
+  margin:15px auto;
+  padding:13px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#0a1228;
+  color:white;
+  text-align:center;
+}
+.archive-content{display:none}
+.archive-content.open{display:block}
+.archive-entry{
+  margin-top:12px;
+  padding:15px;
+  background:#171c3b;
+  border:1px solid #403c76;
+  border-radius:12px;
+}
+.archive-entry h3{color:#c1adff;margin-bottom:6px}
+footer{
+  margin-top:45px;
+  padding:30px 15px;
+  text-align:center;
+  color:#7e8bad;
+  border-top:1px solid var(--border);
   font-size:12px;
 }
+#topBtn{
+  position:fixed;
+  right:15px;bottom:15px;
+  z-index:30;
+  border:1px solid #526aa7;
+  background:#182b53;
+  color:white;
+  padding:12px 15px;
+  border-radius:50%;
+  display:none;
+}
 @media(max-width:600px){
-  #planet3d{height:340px}
   main{padding:12px}
-  .engine-head{align-items:flex-start}
+  .hero{min-height:280px}
+  .universe-map{min-height:330px}
+  .orbit3{width:320px;height:320px}
+  .orbit2{width:230px;height:230px}
+  .orbit1{width:130px;height:130px}
+  .point2{left:13%}
+  .point3{left:87%}
 }
 </style>
 </head>
 
 <body>
 
+<canvas id="stars"></canvas>
+
 <header>
-  <h1>КОСМОС ULTIMATE</h1>
-  <p>REALISTIC SPACE EXPERIENCE · VERSION 6.0</p>
+  <div class="header-glow"></div>
+  <div class="logo">КОСМОС ULTIMATE</div>
+  <div class="subtitle">EXTREME EDITION · VERSION 8.0</div>
 </header>
 
+<nav>
+  <a href="#home">Главная</a>
+  <a href="#discover">Открытия</a>
+  <a href="#gallery">Галерея NASA</a>
+  <a href="#map">Карта Вселенной</a>
+  <a href="#blackhole">Чёрные дыры</a>
+  <a href="#exoplanets">Экзопланеты</a>
+  <a href="#missions">Миссии</a>
+  <a href="#quiz">Викторина</a>
+  <a href="#archive">Секретный архив</a>
+</nav>
+
 <main>
-  <section class="intro">
-    <h2>Исследуй Солнечную систему</h2>
+
+<!-- ГЛАВНАЯ -->
+<section class="hero" id="home">
+  <div class="hero-tag">ТВОЁ ПУТЕШЕСТВИЕ НАЧИНАЕТСЯ ЗДЕСЬ</div>
+  <h1>ЗА ПРЕДЕЛАМИ<br>ИЗВЕСТНОЙ ВСЕЛЕННОЙ</h1>
+  <p>
+    Исследуй далёкие галактики, изучай чёрные дыры,
+    открывай экзопланеты и узнавай тайны космоса.
+  </p>
+  <a class="primary-btn" href="#discover">Начать исследование</a>
+</section>
+
+<div class="stats">
+  <div class="stat"><strong>8</strong><span>Планет Солнечной системы</span></div>
+  <div class="stat"><strong>NASA</strong><span>Космическая галерея</span></div>
+  <div class="stat"><strong>∞</strong><span>Неизведанные миры</span></div>
+  <div class="stat"><strong id="scoreStat">0</strong><span>Твои очки исследований</span></div>
+</div>
+
+<!-- ПОИСК -->
+<div class="search-wrap">
+  <input class="search" id="globalSearch"
+    placeholder="Поиск по сайту: Марс, галактики, чёрные дыры...">
+</div>
+
+<!-- ОТКРЫТИЯ -->
+<section class="section" id="discover">
+  <div class="section-title">
+    <small>SPACE DISCOVERY</small>
+    <h2>Космические открытия</h2>
+    <p>Начни знакомство с удивительными объектами Вселенной.</p>
+  </div>
+
+  <div class="grid searchable">
+    <article class="card">
+      <img loading="lazy"
+        src="https://images-assets.nasa.gov/image/PIA18033/PIA18033~orig.jpg"
+        alt="Планета Земля">
+      <div class="card-body">
+        <span class="tag">ПЛАНЕТЫ</span>
+        <h3>Солнечная система</h3>
+        <p>Восемь планет, их спутники и удивительные особенности.</p>
+        <button class="card-button" onclick="showInfo('solar')">Подробнее</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <img loading="lazy"
+        src="https://images-assets.nasa.gov/image/PIA16695/PIA16695~orig.jpg"
+        alt="Галактика">
+      <div class="card-body">
+        <span class="tag">ГАЛАКТИКИ</span>
+        <h3>Млечный Путь</h3>
+        <p>Галактика, в которой находится наша Солнечная система.</p>
+        <button class="card-button" onclick="showInfo('milky')">Подробнее</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <img loading="lazy"
+        src="https://images-assets.nasa.gov/image/PIA16682/PIA16682~orig.jpg"
+        alt="Космическая туманность">
+      <div class="card-body">
+        <span class="tag">ТУМАННОСТИ</span>
+        <h3>Звёздные колыбели</h3>
+        <p>Облака газа и пыли, в которых рождаются новые звёзды.</p>
+        <button class="card-button" onclick="showInfo('nebula')">Подробнее</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="panel" id="discoveryInfo" style="display:none;margin-top:15px">
+    <h3 id="discoveryTitle"></h3>
+    <p id="discoveryText" style="margin-top:8px"></p>
+  </div>
+</section>
+
+<!-- NASA -->
+<section class="section" id="gallery">
+  <div class="section-title">
+    <small>NASA IMAGE LIBRARY</small>
+    <h2>Галерея NASA</h2>
+    <p>Ищи изображения космоса в открытом архиве NASA.</p>
+  </div>
+
+  <div class="panel">
+    <div class="gallery-tools">
+      <input id="nasaQuery" placeholder="Например: Jupiter, galaxy, nebula">
+      <button class="action" onclick="searchNASA()">Найти</button>
+      <button class="action" onclick="loadNASA('galaxy')">Галактики</button>
+      <button class="action" onclick="loadNASA('nebula')">Туманности</button>
+    </div>
+    <div class="message" id="nasaStatus">Загружаем фотографии NASA...</div>
+    <div class="grid" id="nasaGallery"></div>
+  </div>
+</section>
+
+<!-- КАРТА -->
+<section class="section" id="map">
+  <div class="section-title">
+    <small>UNIVERSE EXPLORER</small>
+    <h2>Интерактивная карта Вселенной</h2>
+    <p>Выбирай область карты и открывай информацию об объектах.</p>
+  </div>
+
+  <div class="universe-map">
+    <div class="map-orbit orbit1"></div>
+    <div class="map-orbit orbit2"></div>
+    <div class="map-orbit orbit3"></div>
+    <div class="map-center" title="Солнечная система"></div>
+
+    <button class="map-point point1" onclick="mapInfo('solar')">Солнечная система</button>
+    <button class="map-point point2" onclick="mapInfo('milky')">Млечный Путь</button>
+    <button class="map-point point3" onclick="mapInfo('andromeda')">Андромеда</button>
+    <button class="map-point point4" onclick="mapInfo('nebula')">Туманности</button>
+    <button class="map-point point5" onclick="mapInfo('stars')">Звёзды</button>
+    <button class="map-point point6" onclick="mapInfo('blackhole')">Чёрные дыры</button>
+  </div>
+
+  <div class="map-info" id="mapInfo">
+    Выбери объект на карте, чтобы узнать о нём больше.
+  </div>
+  <p class="message">
+    Схематическая карта для знакомства с космическими объектами,
+    а не точная астрономическая карта расстояний.
+  </p>
+</section>
+
+<!-- ЧЁРНЫЕ ДЫРЫ -->
+<section class="section" id="blackhole">
+  <div class="section-title">
+    <small>BLACK HOLE LAB</small>
+    <h2>Лаборатория чёрных дыр</h2>
+    <p>Изучай гравитацию и свойства этих удивительных объектов.</p>
+  </div>
+
+  <div class="panel">
+    <div class="lab-visual">
+      <div class="black-hole"></div>
+    </div>
+
+    <h3>Модель гравитационного влияния</h3>
     <p>
-      Изучай планеты в объёмном 3D-пространстве.
-      Вращай модели, приближай камеру и открывай новые миры.
+      Чёрная дыра — область пространства-времени с настолько сильной
+      гравитацией, что даже свет не может покинуть её пределы,
+      если пересёк горизонт событий.
     </p>
-  </section>
 
-  <section class="engine">
-    <div class="engine-head">
-      <h2>REALISTIC 3D ENGINE</h2>
-      <span class="status" id="status">Подготовка 3D-движка...</span>
+    <div class="range-row">
+      <label>
+        <span>Масса чёрной дыры</span>
+        <strong id="massValue">10 масс Солнца</strong>
+      </label>
+      <input type="range" min="1" max="100" value="10" id="massRange">
     </div>
 
-    <div id="planet3d">
-      <div class="loading" id="loading">Загрузка 3D-движка...</div>
+    <div class="result" id="blackHoleResult">
+      Измени массу, чтобы увидеть, как меняется расчётный радиус горизонта событий.
     </div>
 
-    <div class="controls-hint">
-      Перетаскивай пальцем — вращение · Разводи пальцы — приближение
+    <div class="stats">
+      <div class="stat">
+        <strong id="radiusValue">29,5</strong>
+        <span>Радиус в километрах</span>
+      </div>
+      <div class="stat">
+        <strong>Свет</strong>
+        <span>Не может выйти из-за горизонта событий</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ЭКЗОПЛАНЕТЫ -->
+<section class="section" id="exoplanets">
+  <div class="section-title">
+    <small>EXOPLANET DATABASE</small>
+    <h2>Каталог экзопланет</h2>
+    <p>Миры, находящиеся за пределами нашей Солнечной системы.</p>
+  </div>
+
+  <div class="grid searchable">
+    <article class="card">
+      <img loading="lazy"
+        src="https://images-assets.nasa.gov/image/PIA22082/PIA22082~orig.jpg"
+        alt="Иллюстрация экзопланеты">
+      <div class="card-body">
+        <span class="tag">СУПЕРЗЕМЛЯ</span>
+        <h3>TRAPPIST-1e</h3>
+        <p>Одна из планет системы TRAPPIST-1. Представляет интерес для изучения возможных условий на поверхности.</p>
+        <div class="planet-facts">
+          <span>Экзопланета</span><span>TRAPPIST-1</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img loading="lazy"
+        src="https://images-assets.nasa.gov/image/PIA21422/PIA21422~orig.jpg"
+        alt="Экзопланета">
+      <div class="card-body">
+        <span class="tag">ГОРЯЧИЙ ЮПИТЕР</span>
+        <h3>51 Pegasi b</h3>
+        <p>Одна из первых обнаруженных экзопланет у звезды, похожей на Солнце.</p>
+        <div class="planet-facts">
+          <span>Газовый гигант</span><span>51 Пегаса</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img loading="lazy"
+        src="https://images-assets.nasa.gov/image/PIA19832/PIA19832~orig.jpg"
+        alt="Иллюстрация планеты">
+      <div class="card-body">
+        <span class="tag">ЭКЗОПЛАНЕТА</span>
+        <h3>Kepler-186f</h3>
+        <p>Планета примерно земного размера, расположенная в обитаемой зоне своей звезды.</p>
+        <div class="planet-facts">
+          <span>Каменная</span><span>Kepler-186</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img loading="lazy"
+        src="https://images-assets.nasa.gov/image/PIA19830/PIA19830~orig.jpg"
+        alt="Космический мир">
+      <div class="card-body">
+        <span class="tag">СУПЕРЗЕМЛЯ</span>
+        <h3>Proxima Centauri b</h3>
+        <p>Планета у ближайшей к Солнцу звезды. Её реальные условия на поверхности пока неизвестны.</p>
+        <div class="planet-facts">
+          <span>Проксима Центавра</span><span>Экзопланета</span>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <p class="message">
+    Изображения экзопланет в карточках — художественные иллюстрации,
+    а не фотографии поверхности этих миров.
+  </p>
+</section>
+
+<!-- МИССИИ -->
+<section class="section" id="missions">
+  <div class="section-title">
+    <small>SPACE MISSIONS</small>
+    <h2>Центр космических миссий</h2>
+    <p>Аппараты, которые помогают человечеству исследовать космос.</p>
+  </div>
+
+  <div class="grid searchable">
+    <article class="card">
+      <img loading="lazy"
+        src="https://images-assets.nasa.gov/image/PIA24428/PIA24428~orig.jpg"
+        alt="Марсоход Perseverance">
+      <div class="card-body">
+        <span class="tag">МАРС</span>
+        <h3>Perseverance</h3>
+        <p>Марсоход изучает геологию Марса и собирает образцы пород.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <img loading="lazy"
+        src="https://images-assets.nasa.gov/image/PIA23645/PIA23645~orig.jpg"
+        alt="Космический телескоп">
+      <div class="card-body">
+        <span class="tag">КОСМИЧЕСКИЙ ТЕЛЕСКОП</span>
+        <h3>James Webb</h3>
+        <p>Телескоп исследует раннюю Вселенную, звёзды и атмосферы экзопланет.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <img loading="lazy"
+        src="https://images-assets.nasa.gov/image/PIA17011/PIA17011~orig.jpg"
+        alt="Voyager">
+      <div class="card-body">
+        <span class="tag">ДАЛЬНИЙ КОСМОС</span>
+        <h3>Voyager</h3>
+        <p>Автоматические станции Voyager отправились исследовать внешние области Солнечной системы.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ВИКТОРИНА -->
+<section class="section" id="quiz">
+  <div class="section-title">
+    <small>SPACE KNOWLEDGE TEST</small>
+    <h2>Космическая викторина</h2>
+    <p>Проверь свои знания и зарабатывай очки исследователя.</p>
+  </div>
+
+  <div class="panel">
+    <div class="quiz-bottom">
+      <span id="questionNumber">Вопрос 1 из 8</span>
+      <span>Очки: <strong id="quizScore">0</strong></span>
+    </div>
+    <div style="height:8px;background:#273454;border-radius:10px;margin:13px 0 20px;overflow:hidden">
+      <div id="progress" style="height:100%;width:12.5%;background:linear-gradient(90deg,#66d7ff,#a98bff)"></div>
+    </div>
+    <div class="quiz-question" id="question">Загрузка вопроса...</div>
+    <div class="answers" id="answers"></div>
+    <div class="quiz-bottom">
+      <span id="quizFeedback">Выбери правильный ответ.</span>
+      <button class="action" id="nextQuestion" onclick="nextQuiz()" disabled>Далее</button>
+    </div>
+  </div>
+</section>
+
+<!-- СЕКРЕТНЫЙ АРХИВ -->
+<section class="section" id="archive">
+  <div class="section-title">
+    <small>CLASSIFIED SPACE FILES</small>
+    <h2>Секретный архив</h2>
+    <p>Скрытые материалы, загадки и необычные космические факты.</p>
+  </div>
+
+  <div class="panel">
+    <div class="archive-lock" id="archiveLock">
+      <h3>ДОСТУП К АРХИВУ</h3>
+      <p style="margin-top:8px">Введи код доступа, чтобы открыть секретные материалы.</p>
+      <input id="archivePassword" type="password" placeholder="Код доступа">
+      <button class="action" onclick="unlockArchive()">Открыть архив</button>
+      <p class="message" id="archiveMessage">Подсказка: название нашего проекта.</p>
     </div>
 
-    <div class="action-row">
-      <button class="action" id="resetView">Вернуть камеру</button>
-      <button class="action" id="toggleRotation">Остановить вращение</button>
+    <div class="archive-content" id="archiveContent">
+      <h3 style="color:#c1adff">ДОСТУП РАЗРЕШЁН</h3>
+
+      <div class="archive-entry">
+        <h3>Файл №001 — Тихий космос</h3>
+        <p>В космосе звук не распространяется так, как в воздухе на Земле: для звуковых волн нужна среда.</p>
+      </div>
+
+      <div class="archive-entry">
+        <h3>Файл №002 — Нейтронные звёзды</h3>
+        <p>Это чрезвычайно плотные остатки некоторых массивных звёзд после взрыва сверхновой.</p>
+      </div>
+
+      <div class="archive-entry">
+        <h3>Файл №003 — Космический свет</h3>
+        <p>Когда мы наблюдаем далёкие галактики, мы видим свет, который отправился к нам очень давно.</p>
+      </div>
+
+      <div class="archive-entry">
+        <h3>Файл №004 — Неизведанные миры</h3>
+        <p>Астрономы продолжают находить новые планеты у других звёзд. Их разнообразие оказалось намного шире первых ожиданий.</p>
+      </div>
+
+      <button class="action" style="margin-top:15px" onclick="lockArchive()">Закрыть архив</button>
     </div>
+  </div>
+</section>
 
-    <div class="planet-list" id="planetList"></div>
-  </section>
-
-  <section class="info">
-    <h2 id="planetName">Земля</h2>
-    <p id="planetDescription">
-      Наш дом — голубая планета с океанами, материками и атмосферой.
+<!-- ПРОГРЕСС -->
+<section class="section" id="profile">
+  <div class="section-title">
+    <small>YOUR SPACE PROFILE</small>
+    <h2>Мой профиль исследователя</h2>
+    <p>Твои результаты в космических исследованиях.</p>
+  </div>
+  <div class="panel">
+    <h3>Космический исследователь</h3>
+    <div class="stats">
+      <div class="stat"><strong id="profilePoints">0</strong><span>Набранные очки</span></div>
+      <div class="stat"><strong id="profileLevel">1</strong><span>Уровень</span></div>
+      <div class="stat"><strong id="profileQuiz">0</strong><span>Правильные ответы</span></div>
+      <div class="stat"><strong id="profileVisits">0</strong><span>Открытые разделы</span></div>
+    </div>
+    <p style="margin-top:15px">
+      Продолжай изучать Вселенную, отвечай на вопросы викторины и открывай новые материалы.
     </p>
-    <div class="facts">
-      <div class="fact">
-        <span>Тип объекта</span>
-        <strong id="planetType">Планета</strong>
-      </div>
-      <div class="fact">
-        <span>Диаметр</span>
-        <strong id="planetDiameter">12 742 км</strong>
-      </div>
-      <div class="fact">
-        <span>Спутники</span>
-        <strong id="planetMoons">1</strong>
-      </div>
-      <div class="fact">
-        <span>Положение</span>
-        <strong id="planetOrder">3-я от Солнца</strong>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
+
 </main>
 
 <footer>
-  КОСМОС ULTIMATE 6.0 · REALISTIC 3D PLANET ENGINE
+  КОСМОС ULTIMATE EXTREME 8.0<br>
+  Исследуй. Узнавай. Открывай.<br>
+  <span style="display:block;margin-top:8px">Образовательный проект о космосе</span>
 </footer>
 
-<script type="module">
-import * as THREE from 'https://esm.sh/three@0.160.0';
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
-const container = document.getElementById('planet3d');
-const loading = document.getElementById('loading');
-const status = document.getElementById('status');
+<script>
+/* ЗВЁЗДНОЕ НЕБО */
+(function(){
+  const canvas=document.getElementById('stars');
+  const ctx=canvas.getContext('2d');
+  let stars=[];
+  function resize(){
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+    stars=Array.from({length:Math.min(180,Math.floor(innerWidth/3))},()=>({
+      x:Math.random()*canvas.width,
+      y:Math.random()*canvas.height,
+      r:Math.random()*1.4+.2,
+      a:Math.random()
+    }));
+  }
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    stars.forEach(s=>{
+      s.a+=.008;
+      const opacity=.35+Math.abs(Math.sin(s.a))*.55;
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(190,210,255,'+opacity+')';
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',resize);
+  resize();draw();
+})();
 
-const textureBase =
-'https://www.solarsystemscope.com/textures/download/';
+/* ПРОГРЕСС */
+let points=Number(localStorage.getItem('spacePoints')||0);
+let correctAnswers=Number(localStorage.getItem('spaceCorrect')||0);
+let visited=JSON.parse(localStorage.getItem('spaceVisited')||'[]');
 
-const planets = {
-  mercury:{
-    name:'Меркурий',
-    file:'2k_mercury.jpg',
-    diameter:'4 879 км',
-    moons:'0',
-    order:'1-я от Солнца',
-    type:'Каменистая планета',
-    description:'Меркурий — самая маленькая планета Солнечной системы. На его поверхности находятся многочисленные кратеры.'
+function saveProgress(){
+  localStorage.setItem('spacePoints',points);
+  localStorage.setItem('spaceCorrect',correctAnswers);
+  localStorage.setItem('spaceVisited',JSON.stringify(visited));
+  updateProfile();
+}
+function updateProfile(){
+  document.getElementById('scoreStat').textContent=points;
+  document.getElementById('profilePoints').textContent=points;
+  document.getElementById('profileLevel').textContent=Math.floor(points/100)+1;
+  document.getElementById('profileQuiz').textContent=correctAnswers;
+  document.getElementById('profileVisits').textContent=visited.length;
+}
+function visit(id){
+  if(!visited.includes(id)){
+    visited.push(id);
+    points+=5;
+    saveProgress();
+  }
+}
+
+/* ИНФОРМАЦИЯ ОБ ОТКРЫТИЯХ */
+const discoveryData={
+  solar:{
+    title:'Солнечная система',
+    text:'Солнечная система состоит из Солнца, восьми планет, карликовых планет, спутников, астероидов и комет. Она находится в галактике Млечный Путь.'
   },
-  venus:{
-    name:'Венера',
-    file:'2k_venus_surface.jpg',
-    diameter:'12 104 км',
-    moons:'0',
-    order:'2-я от Солнца',
-    type:'Каменистая планета',
-    description:'Венера обладает плотной атмосферой и очень высокой температурой поверхности. Её часто называют сестрой Земли.'
+  milky:{
+    title:'Млечный Путь',
+    text:'Млечный Путь — спиральная галактика с перемычкой. В ней находятся сотни миллиардов звёзд, включая наше Солнце.'
   },
-  earth:{
-    name:'Земля',
-    file:'2k_earth_daymap.jpg',
-    diameter:'12 742 км',
-    moons:'1',
-    order:'3-я от Солнца',
-    type:'Каменистая планета',
-    description:'Земля — наш дом. На её поверхности есть океаны, континенты, облака и условия для существования жизни.'
-  },
-  mars:{
-    name:'Марс',
-    file:'2k_mars.jpg',
-    diameter:'6 779 км',
-    moons:'2',
-    order:'4-я от Солнца',
-    type:'Каменистая планета',
-    description:'Марс известен красноватой поверхностью, огромными вулканами и следами древней водной активности.'
-  },
-  jupiter:{
-    name:'Юпитер',
-    file:'2k_jupiter.jpg',
-    diameter:'139 820 км',
-    moons:'Много',
-    order:'5-я от Солнца',
-    type:'Газовый гигант',
-    description:'Юпитер — крупнейшая планета Солнечной системы. Его атмосферу украшают мощные облачные полосы и Большое красное пятно.'
-  },
-  saturn:{
-    name:'Сатурн',
-    file:'2k_saturn.jpg',
-    diameter:'116 460 км',
-    moons:'Много',
-    order:'6-я от Солнца',
-    type:'Газовый гигант',
-    description:'Сатурн знаменит своей системой колец, состоящих преимущественно из частиц льда и каменного материала.'
-  },
-  uranus:{
-    name:'Уран',
-    file:'2k_uranus.jpg',
-    diameter:'50 724 км',
-    moons:'Много',
-    order:'7-я от Солнца',
-    type:'Ледяной гигант',
-    description:'Уран — холодный ледяной гигант с голубовато-зелёной атмосферой. Его ось вращения сильно наклонена.'
-  },
-  neptune:{
-    name:'Нептун',
-    file:'2k_neptune.jpg',
-    diameter:'49 244 км',
-    moons:'Много',
-    order:'8-я от Солнца',
-    type:'Ледяной гигант',
-    description:'Нептун — далёкий ледяной гигант с насыщенной синей атмосферой и очень сильными ветрами.'
-  },
-  moon:{
-    name:'Луна',
-    file:'2k_moon.jpg',
-    diameter:'3 475 км',
-    moons:'0',
-    order:'Спутник Земли',
-    type:'Естественный спутник',
-    description:'Луна — естественный спутник Земли. Её поверхность покрыта кратерами, горами и обширными равнинами.'
+  nebula:{
+    title:'Туманности',
+    text:'Туманности — огромные облака газа и пыли. В некоторых из них формируются новые звёзды и планетные системы.'
   }
 };
+function showInfo(id){
+  const d=discoveryData[id];
+  document.getElementById('discoveryInfo').style.display='block';
+  document.getElementById('discoveryTitle').textContent=d.title;
+  document.getElementById('discoveryText').textContent=d.text;
+  visit('discovery-'+id);
+  document.getElementById('discoveryInfo').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
 
-let scene, camera, renderer, sunLight;
-let currentMesh = null;
-let currentRing = null;
-let currentAtmosphere = null;
-let currentKey = 'earth';
-let rotating = true;
-let dragging = false;
-let lastX = 0;
-let lastY = 0;
-let rotationX = 0;
-let rotationY = 0;
-let targetZoom = 4.2;
-let currentZoom = 4.2;
-let animationId = null;
+/* КАРТА ВСЕЛЕННОЙ */
+const mapData={
+  solar:'Солнечная система — наш космический дом. В её центре находится звезда Солнце, вокруг которой движутся планеты и другие объекты.',
+  milky:'Млечный Путь — галактика, в которой расположена Солнечная система. Она содержит огромное количество звёзд.',
+  andromeda:'Галактика Андромеды — крупная спиральная галактика, расположенная за пределами Млечного Пути.',
+  nebula:'Туманности — облака газа и пыли, которые могут быть местом рождения звёзд.',
+  stars:'Звёзды — массивные светящиеся шары плазмы, в которых происходят термоядерные реакции.',
+  blackhole:'Чёрные дыры — объекты с чрезвычайно сильной гравитацией. Их изучают по влиянию на окружающее вещество и свет.'
+};
+function mapInfo(id){
+  document.getElementById('mapInfo').textContent=mapData[id];
+  visit('map-'+id);
+}
 
-const textureLoader = new THREE.TextureLoader();
-textureLoader.setCrossOrigin('anonymous');
+/* NASA GALLERY */
+const nasaGallery=document.getElementById('nasaGallery');
+const nasaStatus=document.getElementById('nasaStatus');
 
-function init(){
+async function loadNASA(query){
+  nasaStatus.textContent='Ищем изображения NASA...';
+  nasaGallery.innerHTML='';
   try{
-    scene = new THREE.Scene();
-
-    camera = new THREE.PerspectiveCamera(
-      45,
-      container.clientWidth / container.clientHeight,
-      0.1,
-      100
+    const url='https://images-api.nasa.gov/search?q='+
+      encodeURIComponent(query)+'&media_type=image&page_size=12';
+    const response=await fetch(url);
+    if(!response.ok)throw new Error('NASA API error');
+    const data=await response.json();
+    const items=data.collection.items||[];
+    const filtered=items.filter(item=>
+      item.links&&item.links.some(link=>link.render==='image')
     );
-    camera.position.z = 4.2;
-
-    renderer = new THREE.WebGLRenderer({
-      antialias:true,
-      alpha:true,
-      powerPreference:'high-performance'
-    });
-
-    renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio || 1, 1.7)
-    );
-
-    renderer.setSize(
-      container.clientWidth,
-      container.clientHeight
-    );
-
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
-
-    container.appendChild(renderer.domElement);
-
-    const ambient = new THREE.AmbientLight(0xffffff,1.1);
-    scene.add(ambient);
-
-    sunLight = new THREE.DirectionalLight(0xffffff,3);
-    sunLight.position.set(5,3,5);
-    scene.add(sunLight);
-
-    createStars();
-    createButtons();
-    selectPlanet('earth');
-
-    window.addEventListener('resize',resize);
-    setupControls();
-
-    animate();
-
-    status.textContent = '3D-движок запущен';
-  }catch(error){
-    console.error(error);
-    status.textContent = 'Ошибка запуска 3D';
-    loading.textContent =
-      'Не удалось запустить 3D. Проверь поддержку WebGL.';
-  }
-}
-
-function createStars(){
-  const count = 1600;
-  const positions = new Float32Array(count*3);
-
-  for(let i=0;i<count;i++){
-    positions[i*3]=(Math.random()-.5)*35;
-    positions[i*3+1]=(Math.random()-.5)*35;
-    positions[i*3+2]=(Math.random()-.5)*25-5;
-  }
-
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute(
-    'position',
-    new THREE.BufferAttribute(positions,3)
-  );
-
-  const material = new THREE.PointsMaterial({
-    color:0xffffff,
-    size:0.035,
-    transparent:true,
-    opacity:0.85
-  });
-
-  const stars = new THREE.Points(geometry,material);
-  scene.add(stars);
-}
-
-function createButtons(){
-  const list = document.getElementById('planetList');
-
-  Object.entries(planets).forEach(([key,p])=>{
-    const button = document.createElement('button');
-    button.className='planet-button';
-    button.dataset.key=key;
-    button.innerHTML =
-      p.name + '<small>' + p.type + '</small>';
-
-    button.addEventListener('click',()=>{
-      selectPlanet(key);
-    });
-
-    list.appendChild(button);
-  });
-}
-
-function loadTexture(file){
-  return new Promise((resolve,reject)=>{
-    textureLoader.load(
-      textureBase+file,
-      texture=>{
-        texture.colorSpace=THREE.SRGBColorSpace;
-        resolve(texture);
-      },
-      undefined,
-      reject
-    );
-  });
-}
-
-async function selectPlanet(key){
-  currentKey=key;
-  const data=planets[key];
-
-  document.getElementById('planetName').textContent=data.name;
-  document.getElementById('planetDescription').textContent=data.description;
-  document.getElementById('planetType').textContent=data.type;
-  document.getElementById('planetDiameter').textContent=data.diameter;
-  document.getElementById('planetMoons').textContent=data.moons;
-  document.getElementById('planetOrder').textContent=data.order;
-
-  document.querySelectorAll('.planet-button').forEach(button=>{
-    button.classList.toggle(
-      'active',
-      button.dataset.key===key
-    );
-  });
-
-  loading.style.display='block';
-  loading.textContent='Загрузка текстуры: '+data.name+'...';
-  status.textContent='Загрузка '+data.name+'...';
-
-  if(currentMesh){
-    scene.remove(currentMesh);
-    currentMesh.geometry.dispose();
-    currentMesh.material.dispose();
-    currentMesh=null;
-  }
-
-  if(currentRing){
-    scene.remove(currentRing);
-    currentRing.geometry.dispose();
-    currentRing.material.dispose();
-    currentRing=null;
-  }
-
-  if(currentAtmosphere){
-    scene.remove(currentAtmosphere);
-    currentAtmosphere.geometry.dispose();
-    currentAtmosphere.material.dispose();
-    currentAtmosphere=null;
-  }
-
-  try{
-    const texture=await loadTexture(data.file);
-
-    if(currentKey!==key){
-      texture.dispose();
+    if(!filtered.length){
+      nasaStatus.textContent='Изображения не найдены. Попробуй другой запрос.';
       return;
     }
-
-    const geometry=new THREE.SphereGeometry(1,96,96);
-
-    const material=new THREE.MeshStandardMaterial({
-      map:texture,
-      roughness:0.92,
-      metalness:0
+    filtered.slice(0,12).forEach(item=>{
+      const info=item.data[0]||{};
+      const link=item.links.find(l=>l.render==='image');
+      const card=document.createElement('article');
+      card.className='card gallery-card';
+      const img=document.createElement('img');
+      img.loading='lazy';
+      img.src=link.href;
+      img.alt=info.title||'NASA image';
+      const body=document.createElement('div');
+      body.className='card-body';
+      const title=document.createElement('h3');
+      title.textContent=info.title||'Космическое изображение';
+      const desc=document.createElement('p');
+      desc.textContent=(info.description||'Изображение из открытого архива NASA.').slice(0,170);
+      const btn=document.createElement('button');
+      btn.className='card-button';
+      btn.textContent='Открыть изображение';
+      btn.addEventListener('click',()=>window.open(link.href,'_blank','noopener'));
+      body.append(title,desc,btn);
+      card.append(img,body);
+      nasaGallery.appendChild(card);
     });
-
-    currentMesh=new THREE.Mesh(geometry,material);
-    scene.add(currentMesh);
-
-    if(key==='earth'){
-      const atmosphereGeometry=new THREE.SphereGeometry(1.035,64,64);
-      const atmosphereMaterial=new THREE.MeshBasicMaterial({
-        color:0x3c9eff,
-        transparent:true,
-        opacity:0.12,
-        side:THREE.BackSide
-      });
-
-      currentAtmosphere=new THREE.Mesh(
-        atmosphereGeometry,
-        atmosphereMaterial
-      );
-      scene.add(currentAtmosphere);
-    }
-
-    if(key==='saturn'){
-      try{
-        const ringTexture=await loadTexture('2k_saturn_ring_alpha.png');
-
-        if(currentKey!==key){
-          ringTexture.dispose();
-          return;
-        }
-
-        const ringGeometry=new THREE.RingGeometry(1.25,2.05,128);
-        const ringMaterial=new THREE.MeshStandardMaterial({
-          map:ringTexture,
-          transparent:true,
-          side:THREE.DoubleSide,
-          roughness:1
-        });
-
-        currentRing=new THREE.Mesh(ringGeometry,ringMaterial);
-        currentRing.rotation.x=Math.PI/2.35;
-        scene.add(currentRing);
-      }catch(error){
-        console.warn('Кольца не загрузились:',error);
-      }
-    }
-
-    rotationX=0;
-    rotationY=0;
-    targetZoom=key==='saturn'?5.4:4.2;
-    loading.style.display='none';
-    status.textContent=data.name+' загружена';
+    nasaStatus.textContent='Найдено изображений: '+filtered.length+' · Источник: NASA Image and Video Library';
+    visit('nasa-gallery');
   }catch(error){
-    console.error(error);
-    loading.textContent='Не удалось загрузить текстуру. Проверь интернет.';
-    status.textContent='Ошибка загрузки текстуры';
+    nasaStatus.textContent='Не удалось подключиться к NASA. Проверь интернет и попробуй снова.';
   }
 }
-
-function setupControls(){
-  const canvas=renderer.domElement;
-
-  canvas.addEventListener('pointerdown',event=>{
-    dragging=true;
-    lastX=event.clientX;
-    lastY=event.clientY;
-    canvas.setPointerCapture(event.pointerId);
-  });
-
-  canvas.addEventListener('pointermove',event=>{
-    if(!dragging)return;
-
-    const dx=event.clientX-lastX;
-    const dy=event.clientY-lastY;
-
-    rotationY+=dx*0.008;
-    rotationX+=dy*0.008;
-
-    rotationX=Math.max(-1.4,Math.min(1.4,rotationX));
-
-    lastX=event.clientX;
-    lastY=event.clientY;
-  });
-
-  canvas.addEventListener('pointerup',()=>dragging=false);
-  canvas.addEventListener('pointercancel',()=>dragging=false);
-
-  canvas.addEventListener('wheel',event=>{
-    event.preventDefault();
-    targetZoom+=event.deltaY*0.004;
-    targetZoom=Math.max(2.2,Math.min(9,targetZoom));
-  },{passive:false});
-
-  let startDistance=0;
-  let startZoom=4.2;
-
-  canvas.addEventListener('touchstart',event=>{
-    if(event.touches.length===2){
-      startDistance=getTouchDistance(event.touches);
-      startZoom=targetZoom;
-    }
-  },{passive:true});
-
-  canvas.addEventListener('touchmove',event=>{
-    if(event.touches.length===2){
-      const distance=getTouchDistance(event.touches);
-      targetZoom=startZoom-(distance-startDistance)*0.012;
-      targetZoom=Math.max(2.2,Math.min(9,targetZoom));
-    }
-  },{passive:true});
-
-  document.getElementById('resetView').addEventListener('click',()=>{
-    rotationX=0;
-    rotationY=0;
-    targetZoom=currentKey==='saturn'?5.4:4.2;
-  });
-
-  document.getElementById('toggleRotation').addEventListener('click',()=>{
-    rotating=!rotating;
-    document.getElementById('toggleRotation').textContent=
-      rotating?'Остановить вращение':'Включить вращение';
-  });
+function searchNASA(){
+  const q=document.getElementById('nasaQuery').value.trim();
+  if(q)loadNASA(q);
 }
+document.getElementById('nasaQuery').addEventListener('keydown',e=>{
+  if(e.key==='Enter')searchNASA();
+});
 
-function getTouchDistance(touches){
-  const dx=touches[0].clientX-touches[1].clientX;
-  const dy=touches[0].clientY-touches[1].clientY;
-  return Math.sqrt(dx*dx+dy*dy);
+/* ЧЁРНАЯ ДЫРА */
+const massRange=document.getElementById('massRange');
+function updateBlackHole(){
+  const mass=Number(massRange.value);
+  const radius=2.953*mass;
+  document.getElementById('massValue').textContent=mass+' масс Солнца';
+  document.getElementById('radiusValue').textContent=radius.toFixed(1);
+  document.getElementById('blackHoleResult').textContent=
+    'Для невращающейся чёрной дыры радиус Шварцшильда при такой массе составляет примерно '+
+    radius.toFixed(1)+' км. Это упрощённая учебная модель.';
 }
+massRange.addEventListener('input',updateBlackHole);
+updateBlackHole();
 
-function resize(){
-  if(!renderer||!camera)return;
-
-  const width=container.clientWidth;
-  const height=container.clientHeight;
-
-  camera.aspect=width/height;
-  camera.updateProjectionMatrix();
-
-  renderer.setSize(width,height);
-  renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio || 1,1.7)
-  );
-}
-
-function animate(){
-  animationId=requestAnimationFrame(animate);
-
-  currentZoom+=(targetZoom-currentZoom)*0.08;
-  camera.position.z=currentZoom;
-
-  if(currentMesh){
-    if(rotating&&!dragging){
-      rotationY+=0.0025;
-    }
-
-    currentMesh.rotation.x=rotationX;
-    currentMesh.rotation.y=rotationY;
-
-    if(currentAtmosphere){
-      currentAtmosphere.rotation.copy(currentMesh.rotation);
-    }
-
-    if(currentRing){
-      currentRing.rotation.z=rotationY;
-    }
+/* СЕКРЕТНЫЙ АРХИВ */
+function unlockArchive(){
+  const password=document.getElementById('archivePassword').value.trim().toLowerCase();
+  if(password==='космос'||password==='cosmos'){
+    document.getElementById('archiveLock').style.display='none';
+    document.getElementById('archiveContent').classList.add('open');
+    visit('secret-archive');
+  }else{
+    document.getElementById('archiveMessage').textContent='Код не подошёл. Попробуй ещё раз.';
   }
-
-  renderer.render(scene,camera);
+}
+function lockArchive(){
+  document.getElementById('archiveContent').classList.remove('open');
+  document.getElementById('archiveLock').style.display='block';
+  document.getElementById('archivePassword').value='';
 }
 
-init();
+/* ВИКТОРИНА */
+const questions=[
+  {
+    q:'Какая планета является самой большой в Солнечной системе?',
+    a:['Земля','Юпитер','Марс','Венера'],correct:1
+  },
+  {
+    q:'Как называется наша галактика?',
+    a:['Андромеда','Треугольник','Млечный Путь','Сомбреро'],correct:2
+  },
+  {
+    q:'Какая планета известна своими кольцами?',
+    a:['Сатурн','Меркурий','Марс','Земля'],correct:0
+  },
+  {
+    q:'Как называется наша звезда?',
+    a:['Сириус','Солнце','Полярная звезда','Вега'],correct:1
+  },
+  {
+    q:'Какой телескоп исследует Вселенную в инфракрасном диапазоне?',
+    a:['James Webb','Voyager 1','Perseverance','Apollo 11'],correct:0
+  },
+  {
+    q:'Какая планета известна как Красная планета?',
+    a:['Венера','Нептун','Марс','Уран'],correct:2
+  },
+  {
+    q:'Что находится в центре Солнечной системы?',
+    a:['Земля','Солнце','Юпитер','Луна'],correct:1
+  },
+  {
+    q:'Как называется граница чёрной дыры, из-за которой свет не может выбраться наружу?',
+    a:['Атмосфера','Орбита','Горизонт событий','Экватор'],correct:2
+  }
+];
+
+let quizIndex=0;
+let quizPoints=0;
+let answered=false;
+
+function renderQuiz(){
+  answered=false;
+  const q=questions[quizIndex];
+  document.getElementById('questionNumber').textContent=
+    'Вопрос '+(quizIndex+1)+' из '+questions.length;
+  document.getElementById('question').textContent=q.q;
+  document.getElementById('quizFeedback').textContent='Выбери правильный ответ.';
+  document.getElementById('nextQuestion').disabled=true;
+  document.getElementById('nextQuestion').textContent=
+    quizIndex===questions.length-1?'Результат':'Далее';
+  document.getElementById('progress').style.width=
+    ((quizIndex+1)/questions.length*100)+'%';
+
+  const answers=document.getElementById('answers');
+  answers.innerHTML='';
+
+  q.a.forEach((answer,index)=>{
+    const button=document.createElement('button');
+    button.className='answer';
+    button.textContent=answer;
+    button.addEventListener('click',()=>chooseAnswer(index,button));
+    answers.appendChild(button);
+  });
+}
+function chooseAnswer(index,button){
+  if(answered)return;
+  answered=true;
+  const q=questions[quizIndex];
+  const buttons=document.querySelectorAll('.answer');
+  buttons.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.correct)b.classList.add('correct');
+  });
+
+  if(index===q.correct){
+    quizPoints+=10;
+    points+=10;
+    correctAnswers++;
+    document.getElementById('quizFeedback').textContent='Правильно! +10 очков.';
+  }else{
+    button.classList.add('wrong');
+    document.getElementById('quizFeedback').textContent=
+      'Не совсем. Правильный ответ: '+q.a[q.correct]+'.';
+  }
+  document.getElementById('quizScore').textContent=quizPoints;
+  saveProgress();
+  document.getElementById('nextQuestion').disabled=false;
+}
+function nextQuiz(){
+  if(!answered)return;
+  if(quizIndex<questions.length-1){
+    quizIndex++;
+    renderQuiz();
+  }else{
+    document.getElementById('question').textContent=
+      'Викторина завершена! Ты набрал '+quizPoints+' очков.';
+    document.getElementById('answers').innerHTML=
+      '<p style="color:#b9c8e8">Отличная работа, исследователь! Можешь пройти викторину ещё раз.</p>';
+    document.getElementById('quizFeedback').textContent='Результат сохранён в профиле.';
+    document.getElementById('nextQuestion').textContent='Начать заново';
+    document.getElementById('nextQuestion').disabled=false;
+    document.getElementById('nextQuestion').onclick=restartQuiz;
+  }
+}
+function restartQuiz(){
+  quizIndex=0;
+  quizPoints=0;
+  document.getElementById('quizScore').textContent='0';
+  document.getElementById('nextQuestion').onclick=nextQuiz;
+  renderQuiz();
+}
+renderQuiz();
+
+/* ПОИСК ПО САЙТУ */
+document.getElementById('globalSearch').addEventListener('input',function(){
+  const query=this.value.toLowerCase().trim();
+  document.querySelectorAll('.searchable .card').forEach(card=>{
+    card.style.display=card.textContent.toLowerCase().includes(query)?'':'none';
+  });
+});
+
+/* КНОПКА НАВЕРХ */
+window.addEventListener('scroll',()=>{
+  document.getElementById('topBtn').style.display=
+    window.scrollY>400?'block':'none';
+});
+
+/* ЗАПУСК */
+updateProfile();
+loadNASA('galaxy');
 </script>
 
 </body>
-</html>
+  </html>
